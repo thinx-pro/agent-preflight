@@ -40,7 +40,7 @@ From a terminal: `claude plugin marketplace add thinx-pro/agent-preflight`, then
 | Ask Claude… | Install name | What it does |
 |---|---|---|
 | Which pages lost a table row or unit? | [page-retry](plugins/page-retry) | Compare pinned rows with a paginated text export. |
-| Why did the higher tok/s run finish later? | [decode-compare](plugins/decode-compare) | Compare saved generation times, rates and output lengths. |
+| Why did the higher tok/s run finish later? | [decode-compare](plugins/decode-compare) | Compare generation summaries or shortlist settings by prefill and decode speed. |
 | **Secrets & access** | | |
 | "Did my agent log any of my API keys?" | `trace-scrub` | Finds keys and tokens in Claude Code, Codex, Gemini CLI, OpenCode, Cline/Roo and Aider session logs; redacts them in place if you say yes |
 | "Where are my OpenAI / Anthropic keys stored?" | `ai-key-map` | Every copy of every AI provider key on the machine, grouped by fingerprint, plus a rotation checklist |

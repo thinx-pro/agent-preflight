@@ -1,0 +1,27 @@
+{
+  "setup": "RX 7800 XT / Windows 11 / Vulkan b12810 / Inkling-2-Mini UD-Q4_K_XL / CPU MoE layers",
+  "promptTokens": 2048,
+  "generationTokens": 128,
+  "rows": [
+    {
+      "setting": "5",
+      "prefill": 166.09,
+      "decode": 38.33
+    },
+    {
+      "setting": "6",
+      "prefill": 721.8,
+      "decode": 35.54
+    },
+    {
+      "setting": "7",
+      "prefill": 697.67,
+      "decode": 24.76
+    },
+    {
+      "setting": "8",
+      "prefill": 668.53,
+      "decode": 23.32
+    }
+  ]
+}

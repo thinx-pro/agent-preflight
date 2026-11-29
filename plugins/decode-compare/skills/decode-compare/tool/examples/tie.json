@@ -1,0 +1,17 @@
+{
+  "setup": "Synthetic matched rates",
+  "promptTokens": 2048,
+  "generationTokens": 128,
+  "rows": [
+    {
+      "setting": "A",
+      "prefill": 10,
+      "decode": 5
+    },
+    {
+      "setting": "B",
+      "prefill": 10,
+      "decode": 5
+    }
+  ]
+}

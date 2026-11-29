@@ -319,6 +319,15 @@ check('loop-placement legacy memory schema omits extended fields', () => {
     Object.keys(row).sort().join(',') === 'device,kvMiB,modelMiB');
 });
 
+for (const [name, shortlist] of [['rx7800xt', '5,6'], ['tie', 'A,B']]) {
+  check('decode-compare phase shortlist: ' + name, () => {
+    const bin = nodeBin('decode-compare');
+    const table = path.resolve(path.dirname(bin), '../examples', name + '.json');
+    const result = run('node', [bin, '--phases', table]);
+    return result.code === 0 && JSON.parse(result.out).shortlist.join(',') === shortlist;
+  });
+}
+
 for (const [other, expectedDelta] of [['candidate', 1133], ['baseline', 0]]) {
   check('decode-compare: ' + other, () => {
     const bin = nodeBin('decode-compare');

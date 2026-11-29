@@ -7,3 +7,5 @@ Install the skill in Claude Code, then give it paths to the baseline and candida
 ```text
 /plugin install decode-compare --marketplace thinx-pro/agent-preflight
 ```
+
+For a table of same-machine settings, use `--phases` to shortlist configurations by prompt processing and generation throughput. The bundled RX 7800 XT example retains two of four offload settings.

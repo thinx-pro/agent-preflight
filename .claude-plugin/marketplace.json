@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "Pre-flight checks for coding agents: leaked secrets, blast radius, costs, runaway processes, cheating tests. Offline, zero dependencies.",
-    "version": "0.2.5"
+    "version": "0.2.6"
   },
   "plugins": [
     {
       "name": "all",
       "source": "./",
       "description": "All 25 skills below in one install",
-      "version": "0.2.5",
+      "version": "0.2.6",
       "category": "bundle"
     },
     {
@@ -296,7 +296,7 @@
       "name": "decode-compare",
       "source": "./plugins/decode-compare",
       "description": "Compare generation time and token rate across two saved local model runs",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "category": "models",
       "keywords": [
         "local-models",
