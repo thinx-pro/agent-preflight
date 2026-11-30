@@ -1,6 +1,6 @@
 ---
 name: cost-cliff
-description: Replay the user's own Claude Code and Codex session logs against other models' price tables, including long-prompt price tiers that list prices hide, to see which model would really have been cheapest for their work. Use when the user asks "would Haiku / Sonnet / GPT have been cheaper?", "what did my sessions cost?", is choosing a model for agent work, or wonders why a cheap model's bill came out high.
+description: Replay the user's own Claude Code and Codex session logs against other models' price tables, including long-prompt price tiers that list prices hide, to see which model would really have been cheapest for their work. Also compare two flat rate cards on the same usage when a provider changes prices. Use when the user asks "would Haiku / Sonnet / GPT have been cheaper?", "what did my sessions cost?", is choosing a model for agent work, or wonders why a cheap model's bill came out high.
 ---
 
 # cost-cliff
@@ -27,3 +27,13 @@ By default it reads `~/.claude/projects` and `~/.codex/sessions` for the last 30
 3. One recommendation, with the caveat that the replay assumes the other model would have taken the same steps, which it would not exactly.
 
 Prices come from the bundled `prices.json` with its date. Say the date, and if the user has newer prices, they can pass `--prices <file>`. Cross-vendor token counts use `--openai-ratio` (default 1), which is an assumption; say so when comparing Claude and GPT.
+
+## Comparing a price change
+
+For a before/after estimate use the user's scenario file. To demonstrate, run:
+
+```sh
+node "${CLAUDE_SKILL_DIR}/tool/bin/cost-cliff.js" --rate-change "${CLAUDE_SKILL_DIR}/tool/examples/repriced.json"
+```
+
+Report the named scope, both USD totals and the signed change by bucket. Ask for missing rates, the cached subset and total billable output before estimating a real workload. Label example values as synthetic. This mode needs no session logs, account access or API calls. Ask before saving a new scenario.

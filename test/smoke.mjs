@@ -359,6 +359,15 @@ for (const [example, expected] of [['rx6700s', [4350]], ['flat', []]]) {
   });
 }
 
+for (const [name, expected] of [['repriced', 0.7], ['unchanged', 0]]) {
+  check('cost-cliff rate change: ' + name, () => {
+    const bin = nodeBin('cost-cliff');
+    const file = path.resolve(path.dirname(bin), '../examples', name + '.json');
+    const result = run('node', [bin, '--rate-change', file]);
+    return result.code === 0 && Math.abs(JSON.parse(result.out).deltaUsd - expected) < 1e-12;
+  });
+}
+
 let failed = 0;
 for (const [name, fn] of checks) {
   let ok = false;

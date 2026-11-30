@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { compareRates } from '../src/rate-change.js';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -17,6 +18,7 @@ tables, including prompt-length tiers (the Haiku 5.5 100K line, the GPT-6
 
 Usage
   cost-cliff [paths...] [options]
+  cost-cliff --rate-change scenario.json   compare flat USD rates on fixed token counts
 
   With no paths, reads ~/.claude/projects and ~/.codex/sessions.
   Paths can be .jsonl files or directories; the format is detected per file.
@@ -77,6 +79,20 @@ function sinceToMs(s, now = Date.now()) {
 }
 
 function main() {
+  const args = process.argv.slice(2);
+  if (args.includes('--rate-change')) {
+    try {
+      if (args.length !== 2 || args[0] !== '--rate-change' || args[1].startsWith('-')) {
+        throw new Error('usage: cost-cliff --rate-change scenario.json');
+      }
+      const scenario = JSON.parse(fs.readFileSync(args[1], 'utf8'));
+      console.log(JSON.stringify(compareRates(scenario), null, 2));
+    } catch (error) {
+      console.error('cost-cliff: ' + error.message);
+      process.exitCode = 2;
+    }
+    return;
+  }
   let o;
   try { o = parseArgs(process.argv.slice(2)); } catch (e) { console.error('cost-cliff: ' + e.message); process.exit(2); }
   if (o.help) { console.log(HELP); return; }

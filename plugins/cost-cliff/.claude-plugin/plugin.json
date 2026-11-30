@@ -1,7 +1,7 @@
 {
   "name": "cost-cliff",
-  "version": "0.1.0",
-  "description": "Replay your Claude Code / Codex sessions on other models' prices, including long-prompt price tiers",
+  "version": "0.1.1",
+  "description": "Compare a price change on fixed token usage or replay coding sessions across model prices",
   "author": {
     "name": "thinx-pro",
     "url": "https://github.com/thinx-pro"

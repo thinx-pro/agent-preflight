@@ -1,0 +1,18 @@
+{
+  "scope": "Synthetic flat-rate text workload, standard tier",
+  "usage": {
+    "totalInput": 1000000,
+    "cachedInput": 400000,
+    "output": 100000
+  },
+  "before": {
+    "uncachedInput": 2,
+    "cachedInput": 0.5,
+    "output": 10
+  },
+  "after": {
+    "uncachedInput": 2,
+    "cachedInput": 0.5,
+    "output": 10
+  }
+}

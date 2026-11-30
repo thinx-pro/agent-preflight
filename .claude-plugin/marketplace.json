@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "Pre-flight checks for coding agents: leaked secrets, blast radius, costs, runaway processes, cheating tests. Offline, zero dependencies.",
-    "version": "0.2.6"
+    "version": "0.2.7"
   },
   "plugins": [
     {
       "name": "all",
       "source": "./",
       "description": "All 25 skills below in one install",
-      "version": "0.2.6",
+      "version": "0.2.7",
       "category": "bundle"
     },
     {
@@ -103,8 +103,8 @@
     {
       "name": "cost-cliff",
       "source": "./plugins/cost-cliff",
-      "description": "Replay your Claude Code / Codex sessions on other models' prices, including long-prompt price tiers",
-      "version": "0.1.0",
+      "description": "Compare a price change on fixed token usage or replay coding sessions across model prices",
+      "version": "0.1.1",
       "category": "cost",
       "keywords": [
         "cost",

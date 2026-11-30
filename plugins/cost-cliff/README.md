@@ -1,0 +1,5 @@
+# cost-cliff
+
+Compare rate changes on fixed token counts or replay coding session costs. [Quick start, examples and limitations](skills/cost-cliff/tool/README.md).
+
+Install it in Claude Code with `/plugin install cost-cliff --marketplace thinx-pro/agent-preflight`. Ask how a price change affects your current workload. Supply a single model and tier, billable token counts and the two rate cards. The offline Node tool shows each category's contribution and keeps the usage fixed across both estimates.
