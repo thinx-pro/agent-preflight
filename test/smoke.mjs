@@ -368,6 +368,18 @@ for (const [name, expected] of [['repriced', 0.7], ['unchanged', 0]]) {
   });
 }
 
+for (const [archive, expected] of [['archived.txt', null], ['changed.txt', 23]]) {
+  check('prompt-fill: ' + archive, () => {
+    const bin = nodeBin('prompt-fill');
+    const dir = path.resolve(path.dirname(bin), '../examples');
+    const result = run('node', [bin, path.join(dir, 'template.txt'), path.join(dir, 'variables.json'),
+      '--check', path.join(dir, archive)]);
+    const report = JSON.parse(result.out);
+    return result.code === (expected === null ? 0 : 1) && report.firstDifferenceByte === expected &&
+      report.match === (expected === null);
+  });
+}
+
 let failed = 0;
 for (const [name, fn] of checks) {
   let ok = false;

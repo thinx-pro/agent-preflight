@@ -1,0 +1,17 @@
+{
+  "name": "prompt-fill",
+  "version": "0.1.0",
+  "description": "Render a text prompt offline and compare it byte for byte with an archived rendering",
+  "author": {
+    "name": "thinx-pro",
+    "url": "https://github.com/thinx-pro"
+  },
+  "homepage": "https://github.com/thinx-pro/agent-preflight/tree/main/plugins/prompt-fill",
+  "repository": "https://github.com/thinx-pro/agent-preflight",
+  "license": "MIT",
+  "keywords": [
+    "prompts",
+    "migration",
+    "templates"
+  ]
+}

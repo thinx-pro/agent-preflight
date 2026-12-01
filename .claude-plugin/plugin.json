@@ -1,7 +1,7 @@
 {
   "name": "all",
-  "version": "0.2.7",
-  "description": "All 25 agent-preflight skills in one install",
+  "version": "0.2.8",
+  "description": "All 26 agent-preflight skills in one install",
   "author": {
     "name": "thinx-pro",
     "url": "https://github.com/thinx-pro"
@@ -41,6 +41,7 @@
     "./plugins/shard-budget/skills",
     "./plugins/loop-placement/skills",
     "./plugins/decode-compare/skills",
-    "./plugins/page-retry/skills"
+    "./plugins/page-retry/skills",
+    "./plugins/prompt-fill/skills"
   ]
 }
