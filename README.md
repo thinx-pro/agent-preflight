@@ -1,10 +1,10 @@
 # agent-preflight
 
-**26 skills that check the things your coding agent won't check for itself:** API keys sitting in its session logs, what it could delete from this shell, which hosts it may reach, what a plugin can do before you install it, what your sessions really cost, tests that pass without your fix, processes it left running overnight.
+**27 skills that check the things your coding agent won't check for itself:** API keys sitting in its session logs, what it could delete from this shell, which hosts it may reach, what a plugin can do before you install it, what your sessions really cost, tests that pass without your fix, processes it left running overnight.
 
 Install once in Claude Code, then just ask: *"did my agent log any of my API keys?"*
 
-![skills 26](https://img.shields.io/badge/skills-26-3f8f5a) ![offline](https://img.shields.io/badge/runs-offline-3f8f5a) ![zero dependencies](https://img.shields.io/badge/dependencies-0-3f8f5a) ![license MIT](https://img.shields.io/badge/license-MIT-blue)
+![skills 27](https://img.shields.io/badge/skills-27-3f8f5a) ![offline](https://img.shields.io/badge/runs-offline-3f8f5a) ![zero dependencies](https://img.shields.io/badge/dependencies-0-3f8f5a) ![license MIT](https://img.shields.io/badge/license-MIT-blue)
 
 ![trace-scrub finding leaked keys in agent session logs](assets/trace-scrub.png)
 
@@ -25,7 +25,7 @@ Then install **just the skills you want**, one plugin per skill (names in the ta
 /plugin install cost-cliff@agent-preflight
 ```
 
-or **all 26 at once**:
+or **all 27 at once**:
 
 ```
 /plugin install all@agent-preflight
@@ -39,6 +39,7 @@ From a terminal: `claude plugin marketplace add thinx-pro/agent-preflight`, then
 
 | Ask Claude… | Install name | What it does |
 |---|---|---|
+| Can my model count across its context window? | [context-count](plugins/context-count) | Generate identical prompts and grade saved answers. |
 | Does my migrated prompt render the same text? | [prompt-fill](plugins/prompt-fill) | Fill local variables and compare against archived bytes. |
 | Which pages lost a table row or unit? | [page-retry](plugins/page-retry) | Compare pinned rows with a paginated text export. |
 | Why did the higher tok/s run finish later? | [decode-compare](plugins/decode-compare) | Compare generation summaries or shortlist settings by prefill and decode speed. |
@@ -80,7 +81,7 @@ From a terminal: `claude plugin marketplace add thinx-pro/agent-preflight`, then
 - **No hooks are installed by the plugin.** Two skills (`outbound-check`, `overnight-preflight`) can print a hook snippet for you to add if you want enforcement.
 - A skill's full instructions load only when it is used; description overhead depends on the client.
 
-Requirements: Claude Code, Node 18+ (17 skills), Python 3.8+ (`agent-ps`, `cheat-drill`, `port-verify`, `readme-walk`). macOS and Linux; Windows is untested.
+Requirements: Claude Code, Node 18+ (18 skills), Python 3.8+ (`agent-ps`, `cheat-drill`, `port-verify`, `readme-walk`). macOS and Linux; Windows is untested.
 
 ## Without Claude Code
 

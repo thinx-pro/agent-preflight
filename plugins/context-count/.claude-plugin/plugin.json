@@ -1,0 +1,17 @@
+{
+  "name": "context-count",
+  "version": "0.1.0",
+  "description": "Generate reproducible long-context counting prompts and grade saved replies offline",
+  "author": {
+    "name": "thinx-pro",
+    "url": "https://github.com/thinx-pro"
+  },
+  "homepage": "https://github.com/thinx-pro/agent-preflight/tree/main/plugins/context-count",
+  "repository": "https://github.com/thinx-pro/agent-preflight",
+  "license": "MIT",
+  "keywords": [
+    "long-context",
+    "evaluation",
+    "local-models"
+  ]
+}

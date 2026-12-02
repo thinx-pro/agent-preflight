@@ -380,6 +380,14 @@ for (const [archive, expected] of [['archived.txt', null], ['changed.txt', 23]])
   });
 }
 
+for (const [file, code] of [['correct.txt', 0], ['missed.txt', 1]]) {
+  check('context-count ' + file, () => {
+    const bin = nodeBin('context-count');
+    const result = run('node', [bin, 'grade', '32', 'demo', path.resolve(path.dirname(bin), '../examples', file)]);
+    return result.code === code && JSON.parse(result.out).expected === 6;
+  });
+}
+
 let failed = 0;
 for (const [name, fn] of checks) {
   let ok = false;

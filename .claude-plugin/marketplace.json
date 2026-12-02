@@ -12,7 +12,7 @@
     {
       "name": "all",
       "source": "./",
-      "description": "All 26 skills below in one install",
+      "description": "All 27 skills below in one install",
       "version": "0.2.8",
       "category": "bundle"
     },
@@ -327,6 +327,18 @@
         "migration",
         "templates"
       ]
+    },
+    {
+      "name": "context-count",
+      "version": "0.1.0",
+      "description": "Generate reproducible long-context counting prompts and grade saved replies offline",
+      "keywords": [
+        "long-context",
+        "evaluation",
+        "local-models"
+      ],
+      "source": "./plugins/context-count",
+      "category": "models"
     }
   ]
 }
