@@ -1,7 +1,7 @@
 {
   "name": "token-blame",
-  "version": "0.1.0",
-  "description": "Who spent your Claude Code tokens: main conversation vs each subagent type, cache rebuilds and why, and what subagents would cost on Haiku.",
+  "version": "0.2.0",
+  "description": "Attribute Claude Code tokens and audit every cache pause, TTL assumption, rebuild and list-price premium.",
   "type": "module",
   "bin": {
     "token-blame": "bin/token-blame.js"

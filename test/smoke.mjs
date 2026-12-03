@@ -398,6 +398,27 @@ for (const [second, code] of [['correct.txt', 0], ['missed.txt', 1]]) {
   });
 }
 
+check('token-blame audits every synthetic cache pause and its outcome', () => {
+  const tool = path.dirname(path.dirname(nodeBin('token-blame')));
+  const expected = JSON.parse(fs.readFileSync(path.join(tool, 'examples', 'expected.json'), 'utf8'));
+  const r = run('node', [nodeBin('token-blame'), path.join(tool, 'examples', 'pauses.jsonl'), '--json']);
+  const report = JSON.parse(r.out);
+  return r.code === 0 && report.version === '0.2.0' && report.pauses.count === expected.pauses.count &&
+    report.pauses.expiredRebuilds === expected.pauses.expiredRebuilds &&
+    report.pauses.pastTtlWithoutLargeRebuild === expected.pauses.pastTtlWithoutLargeRebuild &&
+    report.pauses.withinTtlWithoutLargeRebuild === expected.pauses.withinTtlWithoutLargeRebuild &&
+    report.pauses.expiredRewriteTokens === expected.pauses.expiredRewriteTokens &&
+    JSON.stringify(report.pauses.events.map(event => event.outcome)) === JSON.stringify(expected.pauses.outcomes);
+});
+
+check('control: token-blame reports no pauses or rebuilds for a clean session', () => {
+  const tool = path.dirname(path.dirname(nodeBin('token-blame')));
+  const expected = JSON.parse(fs.readFileSync(path.join(tool, 'examples', 'expected.json'), 'utf8'));
+  const r = run('node', [nodeBin('token-blame'), path.join(tool, 'examples', 'clean.jsonl'), '--json']);
+  const report = JSON.parse(r.out);
+  return r.code === 0 && report.pauses.count === expected.clean.count && report.rebuilds.count === expected.clean.rebuilds;
+});
+
 let failed = 0;
 for (const [name, fn] of checks) {
   let ok = false;

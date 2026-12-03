@@ -1,0 +1,21 @@
+{
+  "synthetic": true,
+  "pauses": {
+    "count": 3,
+    "pastTtl": 2,
+    "expiredRebuilds": 1,
+    "otherRebuilds": 0,
+    "pastTtlWithoutLargeRebuild": 1,
+    "withinTtlWithoutLargeRebuild": 1,
+    "expiredRewriteTokens": 21000,
+    "outcomes": [
+      "expired-rebuild",
+      "past-ttl-no-large-rebuild",
+      "within-ttl-no-large-rebuild"
+    ]
+  },
+  "clean": {
+    "count": 0,
+    "rebuilds": 0
+  }
+}

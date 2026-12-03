@@ -53,7 +53,7 @@ From a terminal: `claude plugin marketplace add thinx-pro/agent-preflight`, then
 | "What did the agent send out this week?" | `agent-trail` (skill: outbound-check) | Form posts, pushes, publishes and messages from your transcripts; asks before government, bank or health sites |
 | **Cost** | | |
 | "Would Haiku have been cheaper for my sessions?" | `cost-cliff` | Replays session costs and compares two rate cards on fixed usage, including cache reads |
-| "Where did my tokens go?" | `token-blame` | Main thread vs each subagent type, inherited expensive models, cache rebuilds and why |
+| "Where did my tokens go? Did stepping away rebuild my cache?" | [token-blame](plugins/token-blame) | Main thread vs each subagent type, inherited expensive models, per-pause TTL evidence, rebuilds and list-price premiums |
 | "I'm leaving this running overnight." | `nightcap` (skill: overnight-preflight) | Pinned tiers, a hard dollar cap and a morning report for paid tools and side effects |
 | "What agent processes are still running?" | `agent-ps` | Sessions, daemons, runaway test loops, secret env var names held, old versions eating disk |
 | **Verification** | | |
@@ -92,7 +92,7 @@ git clone https://github.com/thinx-pro/agent-preflight
 node agent-preflight/plugins/trace-scrub/skills/trace-scrub/tool/bin/trace-scrub.js --help
 ```
 
-Each tool also has its own repository with full docs: [trace-scrub](https://github.com/thinx-pro/trace-scrub), [egress-lock](https://github.com/thinx-pro/egress-lock), [ai-key-map](https://github.com/thinx-pro/ai-key-map), [blastmap](https://github.com/thinx-pro/blastmap), [mod-audit](https://github.com/thinx-pro/mod-audit), [cloak-diff](https://github.com/thinx-pro/cloak-diff), [agent-trail](https://github.com/thinx-pro/agent-trail), [cost-cliff](plugins/cost-cliff/skills/cost-cliff/tool), [token-blame](https://github.com/thinx-pro/token-blame), [nightcap](https://github.com/thinx-pro/nightcap), [agent-ps](https://github.com/thinx-pro/agent-ps), [fail-first](https://github.com/thinx-pro/fail-first), [cheat-drill](https://github.com/thinx-pro/cheat-drill), [port-diff](https://github.com/thinx-pro/port-diff), [readme-walk](https://github.com/thinx-pro/readme-walk), [toolcall-smoke](https://github.com/thinx-pro/toolcall-smoke), [model-census](https://github.com/thinx-pro/model-census).
+Full documentation for the original tools and this collection: [trace-scrub](https://github.com/thinx-pro/trace-scrub), [egress-lock](https://github.com/thinx-pro/egress-lock), [ai-key-map](https://github.com/thinx-pro/ai-key-map), [blastmap](https://github.com/thinx-pro/blastmap), [mod-audit](https://github.com/thinx-pro/mod-audit), [cloak-diff](https://github.com/thinx-pro/cloak-diff), [agent-trail](https://github.com/thinx-pro/agent-trail), [cost-cliff](plugins/cost-cliff/skills/cost-cliff/tool), [token-blame](plugins/token-blame/skills/token-blame/tool), [nightcap](https://github.com/thinx-pro/nightcap), [agent-ps](https://github.com/thinx-pro/agent-ps), [fail-first](https://github.com/thinx-pro/fail-first), [cheat-drill](https://github.com/thinx-pro/cheat-drill), [port-diff](https://github.com/thinx-pro/port-diff), [readme-walk](https://github.com/thinx-pro/readme-walk), [toolcall-smoke](https://github.com/thinx-pro/toolcall-smoke), [model-census](https://github.com/thinx-pro/model-census).
 
 Research and evaluation tools in this repository: [cite-cut](https://github.com/thinx-pro/agent-preflight/tree/main/plugins/cite-cut), [release-window](https://github.com/thinx-pro/agent-preflight/tree/main/plugins/release-window), [eval-pairs](https://github.com/thinx-pro/agent-preflight/tree/main/plugins/eval-pairs).
 
@@ -104,7 +104,7 @@ More from the same author: [pythonic-skills](https://github.com/thinx-pro/python
 node test/smoke.mjs
 ```
 
-Runs every bundled tool on a small fixture with a known answer (a planted fake token, a hidden instruction, a real regression test, …) plus negative controls that must *not* be flagged (29 checks in all). Pass a path to test an installed copy, e.g. the plugin cache folder.
+Runs every bundled tool on a small fixture with a known answer (a planted fake token, a hidden instruction, a real regression test, …) plus negative controls that must *not* be flagged (59 checks in all). Pass a path to test an installed copy, e.g. the plugin cache folder.
 
 ## Limits
 

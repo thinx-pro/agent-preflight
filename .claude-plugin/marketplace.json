@@ -115,13 +115,15 @@
     {
       "name": "token-blame",
       "source": "./plugins/token-blame",
-      "description": "Who spent your Claude Code tokens: main thread vs each subagent, cache rebuilds and why",
-      "version": "0.1.0",
+      "description": "Attribute Claude Code tokens and audit cache pauses, TTL evidence, rebuilds and list-price premiums",
+      "version": "0.2.0",
       "category": "cost",
       "keywords": [
         "tokens",
         "subagents",
-        "cache"
+        "cache",
+        "prompt-caching",
+        "finops"
       ]
     },
     {

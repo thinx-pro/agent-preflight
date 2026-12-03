@@ -15,6 +15,12 @@ const padR = (s, w) => s + ' '.repeat(Math.max(0, w - visible(s).length));
 const padL = (s, w) => ' '.repeat(Math.max(0, w - visible(s).length)) + s;
 const day = (ms) => new Date(ms).toISOString().slice(0, 10);
 
+function duration(ms) {
+  if (ms % 3600000 === 0) return `${ms / 3600000}h`;
+  if (ms % 60000 === 0) return `${ms / 60000}m`;
+  return `${Math.round(ms / 1000)}s`;
+}
+
 function wrap(text, width) {
   const out = [];
   let cur = '';
@@ -36,6 +42,10 @@ function who(r) {
 
 function modelMix(r, prices) {
   return r.models.slice(0, 2).map((m) => `${label(m.model, prices)} ${pct(m.share)}`).join(', ');
+}
+
+function pauseRows(a, top) {
+  return [...a.pauses.events].sort((x, y) => y.gapMs - x.gapMs).slice(0, top);
 }
 
 export function renderText(a, prices, opts = {}) {
@@ -91,6 +101,19 @@ export function renderText(a, prices, opts = {}) {
     L.push('');
   }
 
+  if (opts.showPauses) {
+    const p = a.pauses;
+    L.push(c.bold('CACHE PAUSES ') + c.gray(`${p.count} gaps ≥ ${duration(p.thresholdMs)} · ${p.expiredRebuilds} expired rewrites · ${p.pastTtlWithoutLargeRebuild} past TTL without a large rewrite`));
+    if (!p.count) L.push(c.gray('  No pauses crossed the reporting threshold.'));
+    for (const e of pauseRows(a, opts.top ?? 5)) {
+      const premium = e.premium == null ? '—' : '+' + usd(e.premium);
+      L.push(`  ${new Date(e.to).toISOString()}  ${padR(e.agentType, 12)} gap ${padL(duration(e.gapMs), 5)} / TTL ${padL(duration(e.ttlMs), 3)}  ${c.gray(e.ttlSource)}`);
+      L.push(`    ${e.outcome} · wrote ${fmt(e.cacheWriteTokens)} · read ${fmt(e.cacheReadTokens)} · premium ${premium}`);
+    }
+    L.push(c.gray('  TTL auto = latest earlier cache-write type, otherwise assumed-5m. Premium is not net keep-alive savings.'));
+    L.push('');
+  }
+
   if (a.topRuns.length && !opts.hideDescriptions) {
     L.push(c.bold('BIGGEST SUBAGENT RUNS'));
     for (const r of a.topRuns) {
@@ -116,7 +139,7 @@ export function renderText(a, prices, opts = {}) {
   return L.join('\n');
 }
 
-export function renderMarkdown(a, prices) {
+export function renderMarkdown(a, prices, opts = {}) {
   const L = [];
   const range = a.range ? `${day(a.range.from)} → ${day(a.range.to)}` : '';
   L.push(`## token-blame report`, '', `${a.total.requests} requests · ${a.total.sessions} sessions · ${range} · list prices ${prices.retrieved}`, '');
@@ -129,6 +152,18 @@ export function renderMarkdown(a, prices) {
     L.push('| Cache rebuild | Count | Tokens | Median | Premium |', '|---|---:|---:|---:|---:|');
     for (const b of a.rebuilds.byReason) L.push(`| ${REBUILD_LABEL[b.reason]} | ${b.count} | ${fmt(b.tokens)} | ${fmt(b.median)} | ${usd(b.premium)} |`);
     L.push('');
+  }
+  if (opts.showPauses) {
+    const p = a.pauses;
+    L.push(`### Cache pauses`, '', `${p.count} gaps ≥ ${duration(p.thresholdMs)} · ${p.expiredRebuilds} expired rewrites · ${p.pastTtlWithoutLargeRebuild} past TTL without a large rewrite`, '');
+    if (p.count) {
+      L.push('| End (UTC) | Stream | Gap | TTL | TTL source | Outcome | Written | Premium |', '|---|---|---:|---:|---|---|---:|---:|');
+      for (const e of pauseRows(a, opts.top ?? 5)) {
+        L.push(`| ${new Date(e.to).toISOString()} | ${e.agentType} | ${duration(e.gapMs)} | ${duration(e.ttlMs)} | ${e.ttlSource} | ${e.outcome} | ${fmt(e.cacheWriteTokens)} | ${e.premium == null ? '—' : usd(e.premium)} |`);
+      }
+      L.push('');
+    }
+    L.push('_TTL auto uses the latest earlier cache-write type, otherwise assumed-5m. Premium is not net keep-alive savings._', '');
   }
   for (const x of findings(a, prices)) L.push(`- ${x.text}`);
   L.push('', '_Subagent task descriptions are left out of Markdown output on purpose._');

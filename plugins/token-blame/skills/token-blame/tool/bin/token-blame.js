@@ -14,11 +14,11 @@ const prices = JSON.parse(fs.readFileSync(path.join(here, '..', 'prices.json'), 
 
 const HELP = `token-blame ${pkg.version}
 Who spent your Claude Code tokens: main conversation vs each subagent type,
-cache rebuilds and why, and what subagents would cost on a cheaper model.
+per-pause cache TTL evidence, rebuilds and cheaper-model subagent replay.
 Reads local logs only; nothing leaves your machine.
 
 Usage
-  npx token-blame [paths...] [options]
+  token-blame [paths...] [options]
 
 Paths default to $CLAUDE_CONFIG_DIR/projects or ~/.claude/projects.
 A path can be a directory or a single session .jsonl file.
@@ -27,11 +27,14 @@ Options
   --since <when>     7d, 24h, 2w or YYYY-MM-DD (default: everything)
   --project <text>   only sessions whose project folder name contains <text>
   --to <model>       model to replay subagents on (default: haiku-5.5)
-  --top <n>          biggest subagent runs to list (default: 5, 0 hides)
+  --top <n>          biggest subagent runs / pauses to list (default: 5, 0 hides)
   --min-rebuild <n>  smallest cache rewrite counted as a rebuild (default: 10000)
+  --pauses           list individual cache pauses in text / Markdown output
+  --pause-after <d>  minimum pause to audit: 30s, 5m or 1h (default: 5m)
+  --ttl <mode>       auto, 5m or 1h; auto uses earlier writes (default: auto)
   --no-desc          hide subagent task descriptions (for screenshots)
   --md               Markdown summary (no task descriptions)
-  --json             machine-readable result
+  --json             machine-readable result, including every pause event
   --no-color         plain text
   -v, --version      print version
   -h, --help         this help
@@ -53,6 +56,9 @@ function parseArgs(argv) {
     else if (a === '--to') o.to = val();
     else if (a === '--top') o.top = Number(val());
     else if (a === '--min-rebuild') o.minRebuild = Number(val());
+    else if (a === '--pauses') o.pauses = true;
+    else if (a === '--pause-after') o.pauseAfter = val();
+    else if (a === '--ttl') o.ttl = val();
     else if (a === '--no-desc') o.noDesc = true;
     else if (a === '--md') o.md = true;
     else if (a === '--json') o.json = true;
@@ -77,11 +83,21 @@ export function sinceToMs(s, now = Date.now()) {
   return t;
 }
 
+export function durationToMs(s) {
+  const m = /^([1-9]\d*)([smh])$/.exec(s || '');
+  if (!m) fail(`can't read duration ${s}; use 30s, 5m or 1h`);
+  return Number(m[1]) * { s: 1000, m: 60000, h: 3600000 }[m[2]];
+}
+
 const o = parseArgs(process.argv.slice(2));
 if (o.help) { process.stdout.write(HELP); process.exit(0); }
 if (o.version) { console.log(pkg.version); process.exit(0); }
 if (o.to && !resolveModel(o.to, prices)) fail(`unknown model ${o.to}; known: ${Object.keys(prices.models).join(', ')}`);
 if (!Number.isFinite(o.top) || o.top < 0) fail('--top must be a number ≥ 0');
+if (o.minRebuild !== undefined && (!Number.isFinite(o.minRebuild) || o.minRebuild < 0)) fail('--min-rebuild must be a number ≥ 0');
+if (o.ttl && o.ttl !== 'auto' && o.ttl !== '5m' && o.ttl !== '1h') fail('--ttl must be auto, 5m or 1h');
+const pauseAfterMs = o.pauseAfter ? durationToMs(o.pauseAfter) : 5 * 60 * 1000;
+const ttlMs = !o.ttl || o.ttl === 'auto' ? null : durationToMs(o.ttl);
 
 const base = process.env.CLAUDE_CONFIG_DIR || path.join(os.homedir(), '.claude');
 const roots = o.paths.length ? o.paths : [path.join(base, 'projects')];
@@ -94,7 +110,7 @@ if (o.since) {
 if (o.project) requests = requests.filter((r) => r.project.toLowerCase().includes(o.project.toLowerCase()));
 if (!requests.length) fail('no API requests matched (check --since / --project)');
 
-const a = analyze(requests, prices, { to: o.to, top: o.top, minRebuild: o.minRebuild });
+const a = analyze(requests, prices, { to: o.to, top: o.top, minRebuild: o.minRebuild, pauseAfterMs, ttlMs });
 if (o.json) console.log(JSON.stringify({ version: pkg.version, prices: prices.retrieved, files: files.length, ...a, findings: findings(a, prices) }, null, 2));
-else if (o.md) console.log(renderMarkdown(a, prices));
-else console.log(renderText(a, prices, { color: o.color, hideDescriptions: o.noDesc, width: process.stdout.columns }));
+else if (o.md) console.log(renderMarkdown(a, prices, { showPauses: o.pauses, top: o.top }));
+else console.log(renderText(a, prices, { color: o.color, hideDescriptions: o.noDesc, width: process.stdout.columns, showPauses: o.pauses, top: o.top }));

@@ -23,17 +23,33 @@ function byStream(requests) {
   return m;
 }
 
+// Infer TTL from the most recent earlier cache write. Without such evidence we
+// deliberately label the 5-minute value as an assumption, not an account fact.
+export function ttlForRequest(list, index, overrideMs = null) {
+  if (overrideMs === FIVE_MIN) return { ms: FIVE_MIN, source: 'override-5m' };
+  if (overrideMs === ONE_HOUR) return { ms: ONE_HOUR, source: 'override-1h' };
+  for (let i = index - 1; i >= 0; i--) {
+    const r = list[i];
+    if (r.cacheWrite1h > 0 && r.cacheWrite1h >= r.cacheWrite5m) {
+      return { ms: ONE_HOUR, source: 'observed-1h-write' };
+    }
+    if (r.cacheWrite5m > 0) return { ms: FIVE_MIN, source: 'observed-5m-write' };
+  }
+  return { ms: FIVE_MIN, source: 'assumed-5m' };
+}
+
 // Why was a big chunk of the prompt written to cache again instead of read?
-// Returns null for normal incremental writes.
-export function classifyRebuild(prev, r, minTokens = 10000) {
+// Returns null for normal incremental writes. ttlMs comes from ttlForRequest
+// when a whole stream is available; the previous request is the fallback.
+export function classifyRebuild(prev, r, minTokens = 10000, ttlMs = null) {
   const write = r.cacheWrite5m + r.cacheWrite1h;
   const size = promptSize(r);
   if (write < minTokens || write < 0.5 * size) return null;
   if (prev.model !== r.model) return 'model-switch';
   const prevSize = promptSize(prev);
   if (size < 0.6 * prevSize) return 'context-shrank';
-  const ttl = prev.cacheWrite1h > 0 && prev.cacheWrite1h >= prev.cacheWrite5m ? ONE_HOUR : FIVE_MIN;
-  const gap = (r.ts || 0) - (prev.ts || 0);
+  const ttl = ttlMs || (prev.cacheWrite1h > 0 && prev.cacheWrite1h >= prev.cacheWrite5m ? ONE_HOUR : FIVE_MIN);
+  const gap = Number.isFinite(r.ts) && Number.isFinite(prev.ts) ? r.ts - prev.ts : NaN;
   if (Number.isFinite(gap) && gap > ttl) return 'expired';
   return 'invalidated';
 }
@@ -115,17 +131,34 @@ export function analyze(requests, prices, opts = {}) {
   }
 
   const rebuilds = { events: [], byReason: {} };
+  const pauseEvents = [];
+  const pauseAfterMs = opts.pauseAfterMs ?? FIVE_MIN;
   const runs = [];
   for (const [key, list] of streams) {
     const first = list[0];
     groups.get(first.agentType).openings.push(promptSize(first));
     for (let i = 1; i < list.length; i++) {
-      const reason = classifyRebuild(list[i - 1], list[i], minRebuild);
-      if (!reason) continue;
+      const prev = list[i - 1];
       const r = list[i];
+      const ttl = ttlForRequest(list, i, opts.ttlMs || null);
+      const gapMs = Number.isFinite(r.ts) && Number.isFinite(prev.ts) ? r.ts - prev.ts : NaN;
+      const reason = classifyRebuild(prev, r, minRebuild, ttl.ms);
+      if (Number.isFinite(gapMs) && gapMs >= pauseAfterMs) {
+        const outcome = reason === 'expired' ? 'expired-rebuild'
+          : reason || (gapMs > ttl.ms ? 'past-ttl-no-large-rebuild' : 'within-ttl-no-large-rebuild');
+        pauseEvents.push({
+          session: r.session, stream: r.stream, kind: r.kind, agentType: r.agentType,
+          from: prev.ts, to: r.ts, gapMs, ttlMs: ttl.ms, ttlSource: ttl.source,
+          outcome, rebuildReason: reason,
+          cacheWriteTokens: r.cacheWrite5m + r.cacheWrite1h,
+          cacheReadTokens: r.cacheRead,
+          premium: reason ? rebuildPremium(r, prices) : null,
+        });
+      }
+      if (!reason) continue;
       const ev = {
         reason, kind: r.kind, agentType: r.agentType, tokens: r.cacheWrite5m + r.cacheWrite1h,
-        premium: rebuildPremium(r, prices), gapMs: (r.ts || 0) - (list[i - 1].ts || 0),
+        premium: rebuildPremium(r, prices), gapMs,
       };
       rebuilds.events.push(ev);
       const b = (rebuilds.byReason[reason] ||= { reason, count: 0, tokens: 0, premium: 0, sizes: [] });
@@ -145,6 +178,19 @@ export function analyze(requests, prices, opts = {}) {
   }
   for (const b of Object.values(rebuilds.byReason)) { b.median = median(b.sizes); delete b.sizes; }
   runs.sort((a, b) => b.tokens - a.tokens);
+  pauseEvents.sort((a, b) => a.to - b.to || a.stream.localeCompare(b.stream));
+  const pauses = {
+    thresholdMs: pauseAfterMs,
+    count: pauseEvents.length,
+    pastTtl: pauseEvents.filter((e) => e.gapMs > e.ttlMs).length,
+    expiredRebuilds: pauseEvents.filter((e) => e.outcome === 'expired-rebuild').length,
+    otherRebuilds: pauseEvents.filter((e) => e.rebuildReason && e.outcome !== 'expired-rebuild').length,
+    pastTtlWithoutLargeRebuild: pauseEvents.filter((e) => e.outcome === 'past-ttl-no-large-rebuild').length,
+    withinTtlWithoutLargeRebuild: pauseEvents.filter((e) => e.outcome === 'within-ttl-no-large-rebuild').length,
+    expiredRewriteTokens: pauseEvents.filter((e) => e.outcome === 'expired-rebuild').reduce((s, e) => s + e.cacheWriteTokens, 0),
+    expiredPremium: pauseEvents.filter((e) => e.outcome === 'expired-rebuild').reduce((s, e) => s + (e.premium || 0), 0),
+    events: pauseEvents,
+  };
 
   const rows = [...groups.values()]
     .map((g) => ({
@@ -194,6 +240,7 @@ export function analyze(requests, prices, opts = {}) {
       premium: rebuilds.events.reduce((s, e) => s + e.premium, 0),
       byReason: Object.values(rebuilds.byReason).sort((a, b) => b.tokens - a.tokens),
     },
+    pauses,
     topRuns: runs.slice(0, opts.top ?? 5),
   };
 }
@@ -239,6 +286,12 @@ export function findings(a, prices) {
     out.push({
       level: 'warn',
       text: `${exp.count} ${exp.count === 1 ? 'resume' : 'resumes'} after the cache expired re-wrote ${fmt(exp.tokens)} tokens (median ${fmt(exp.median)} each, ${usd(exp.premium)} over cache-read price).`,
+    });
+  }
+  if (a.pauses && a.pauses.count) {
+    out.push({
+      level: a.pauses.expiredRebuilds ? 'warn' : 'info',
+      text: `${a.pauses.count} pauses crossed the reporting threshold: ${a.pauses.expiredRebuilds} had an expired large rewrite and ${a.pauses.pastTtlWithoutLargeRebuild} crossed TTL without one. Rebuild premium alone does not justify keep-alive.`,
     });
   }
   const inv = a.rebuilds.byReason.find((b) => b.reason === 'invalidated');
