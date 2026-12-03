@@ -39,7 +39,7 @@ From a terminal: `claude plugin marketplace add thinx-pro/agent-preflight`, then
 
 | Ask Claude… | Install name | What it does |
 |---|---|---|
-| Can my model count across its context window? | [context-count](plugins/context-count) | Generate identical prompts and grade saved answers. |
+| Can my model count across its context window? | [context-count](plugins/context-count) | Check that both saved prompts match the fixture and compare their raw answers. |
 | Does my migrated prompt render the same text? | [prompt-fill](plugins/prompt-fill) | Fill local variables and compare against archived bytes. |
 | Which pages lost a table row or unit? | [page-retry](plugins/page-retry) | Compare pinned rows with a paginated text export. |
 | Why did the higher tok/s run finish later? | [decode-compare](plugins/decode-compare) | Compare generation summaries or shortlist settings by prefill and decode speed. |

@@ -388,6 +388,16 @@ for (const [file, code] of [['correct.txt', 0], ['missed.txt', 1]]) {
   });
 }
 
+for (const [second, code] of [['correct.txt', 0], ['missed.txt', 1]]) {
+  check('context-count paired replies: ' + second, () => {
+    const bin = nodeBin('context-count');
+    const example = file => path.resolve(path.dirname(bin), '../examples', file);
+    const prompt = example('demo-prompt.txt');
+    const result = run('node', [bin, 'compare', '32', 'demo', prompt, example('correct.txt'), prompt, example(second)]);
+    return result.code === code && JSON.parse(result.out).b.match === (code === 0);
+  });
+}
+
 let failed = 0;
 for (const [name, fn] of checks) {
   let ok = false;
