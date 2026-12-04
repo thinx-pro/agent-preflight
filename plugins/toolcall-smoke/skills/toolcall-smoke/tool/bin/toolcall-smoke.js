@@ -1,19 +1,21 @@
 #!/usr/bin/env node
-import { writeFileSync } from 'node:fs';
+import { replay } from "../src/replay.js";
+import { readFileSync, writeFileSync } from 'node:fs';
 import { CASES } from '../src/cases.js';
 import { listModels } from '../src/client.js';
 import { runCases, counts, verdict } from '../src/run.js';
 import { detectServer, normaliseBaseUrl } from '../src/server.js';
 import { header, line, summary, markdown, c } from '../src/report.js';
 
-const VERSION = '0.1.0';
+const VERSION = '0.1.1';
 
 const HELP = `toolcall-smoke ${VERSION}
 Does this local model actually produce structured tool calls through this server?
 20 small cases against any OpenAI-compatible endpoint (Ollama, llama.cpp, LM Studio, vLLM, MLX, ...).
 
 Usage
-  npx github:thinx-pro/toolcall-smoke [options]
+  node bin/toolcall-smoke.js [options]
+  node bin/toolcall-smoke.js replay CASE FILE   Grade one saved non-streaming response offline
 
 Options
   -u, --base-url URL     OpenAI-compatible base URL (default: $OPENAI_BASE_URL or http://localhost:11434/v1)
@@ -101,6 +103,16 @@ function parseArgs(argv) {
 }
 
 async function main() {
+  if (process.argv[2] === 'replay') {
+    if (process.argv.length !== 5) throw new Error('Usage: replay CASE FILE');
+    const text = readFileSync(process.argv[4], 'utf8');
+    let data;
+    try { data = JSON.parse(text); } catch { throw new Error('Invalid response JSON'); }
+    const result = replay(process.argv[3], data);
+    console.log(JSON.stringify(result));
+    process.exitCode = result.status === 'PASS' ? 0 : 1;
+    return;
+  }
   let o;
   try {
     o = parseArgs(process.argv.slice(2));

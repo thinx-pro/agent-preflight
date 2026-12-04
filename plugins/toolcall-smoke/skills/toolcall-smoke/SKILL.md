@@ -7,6 +7,12 @@ description: Run a 20-case smoke test of structured tool calling against a local
 
 `${CLAUDE_SKILL_DIR}` below is the folder that contains this SKILL.md; if it was not substituted, use that path. Needs Node 18+. It only talks to the endpoint you point it at.
 
+## Replay a saved response
+
+When the user has a completed Chat Completions response for a built-in case, run
+`node "${CLAUDE_SKILL_DIR}/tool/bin/toolcall-smoke.js" replay CASE FILE`.
+Use the case matching the submitted request. Report status, structured call count and finish reason. A reasoning tag can explain a NO_CALL observation but cannot establish parser failure. Keep the response text private. Ask before contacting a server.
+
 ## Run
 
 ```bash

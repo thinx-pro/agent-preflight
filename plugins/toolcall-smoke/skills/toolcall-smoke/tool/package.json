@@ -1,6 +1,6 @@
 {
   "name": "toolcall-smoke",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Does your local model actually produce structured tool calls through Ollama / llama.cpp / LM Studio / vLLM? 20 cases, one command, zero dependencies.",
   "type": "module",
   "bin": {
@@ -13,7 +13,7 @@
     "LICENSE"
   ],
   "scripts": {
-    "test": "node --test test/grade.test.js test/run.test.js"
+    "test": "node --test test/grade.test.js test/run.test.js test/replay.test.js"
   },
   "engines": {
     "node": ">=18"
@@ -32,6 +32,6 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/thinx-pro/toolcall-smoke.git"
+    "url": "git+https://github.com/thinx-pro/agent-preflight.git"
   }
 }

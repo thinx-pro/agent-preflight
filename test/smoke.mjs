@@ -139,6 +139,15 @@ check('readme-walk static checker runs', () => {
   return r.code !== null && /npm install/.test(r.out);
 });
 
+for (const [fixture, code, tagged] of [['reasoning', 1, true], ['structured', 0, false]]) {
+  check('toolcall-smoke replays ' + fixture, () => {
+    const bin = nodeBin('toolcall-smoke');
+    const file = path.resolve(path.dirname(bin), '../examples', fixture + '.json');
+    const result = run('node', [bin, 'replay', 'single', file]);
+    return result.code === code && JSON.parse(result.out).reasoning_tagged_call === tagged;
+  });
+}
+
 check('toolcall-smoke lists its cases', () => {
   const r = run('node', [nodeBin('toolcall-smoke'), '--list']);
   return r.code === 0 && r.out.split('\n').length >= 20;

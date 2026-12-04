@@ -43,7 +43,7 @@ export async function chat({ baseUrl, apiKey, body, timeoutMs = 120000 }) {
   return out;
 }
 
-function normalise(data) {
+export function normalise(data) {
   const choice = (data.choices && data.choices[0]) || {};
   const msg = choice.message || {};
   return {

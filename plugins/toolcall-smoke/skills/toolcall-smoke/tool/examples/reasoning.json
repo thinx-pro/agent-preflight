@@ -1,0 +1,12 @@
+{
+  "choices": [
+    {
+      "message": {
+        "role": "assistant",
+        "reasoning_content": "<tool_call>{\"name\":\"get_weather\",\"arguments\":{\"city\":\"Paris\"}}</tool_call>",
+        "content": null
+      },
+      "finish_reason": "stop"
+    }
+  ]
+}

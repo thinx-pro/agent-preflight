@@ -1,6 +1,6 @@
 {
   "name": "toolcall-smoke",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "20-case tool-calling smoke test for local models behind any OpenAI-compatible server",
   "author": {
     "name": "thinx-pro",
