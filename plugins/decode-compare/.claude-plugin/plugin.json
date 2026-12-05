@@ -1,6 +1,6 @@
 {
   "name": "decode-compare",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Compare generation time and token rate across two saved local model runs",
   "author": {
     "name": "thinx-pro",

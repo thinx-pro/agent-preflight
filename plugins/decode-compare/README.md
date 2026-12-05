@@ -9,3 +9,5 @@ Install the skill in Claude Code, then give it paths to the baseline and candida
 ```
 
 For a table of same-machine settings, use `--phases` to shortlist configurations by prompt processing and generation throughput. The bundled RX 7800 XT example retains two of four offload settings.
+
+Use `--wait-budget 5 examples/a6000-ttft.json` from the tool directory to find the longest tested prompt that produced a first token within five seconds on every recorded attempt. The included community table returns 17K.

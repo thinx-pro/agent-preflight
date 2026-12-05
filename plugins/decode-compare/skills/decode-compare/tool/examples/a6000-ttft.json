@@ -1,0 +1,13 @@
+{
+  "setup": "Reported RTX A6000, llama.cpp b12973, Qwen4-35B-A3B UD-Q6_K_XL, CPU embeddings, Q8_0 KV, MTP off, prompt cache off, one synthetic prompt per nominal depth",
+  "rows": [
+    {"tokens": 500, "samples": [0.3]},
+    {"tokens": 4000, "samples": [1.4]},
+    {"tokens": 17000, "samples": [4.8]},
+    {"tokens": 34000, "samples": [10.1]},
+    {"tokens": 69000, "samples": [20.9]},
+    {"tokens": 139000, "samples": [45.4]},
+    {"tokens": 341000, "samples": [136]},
+    {"tokens": 993000, "samples": [588]}
+  ]
+}

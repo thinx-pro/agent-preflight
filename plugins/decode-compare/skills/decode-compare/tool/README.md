@@ -1,6 +1,6 @@
 # decode-compare
 
-Compare two saved generation summaries and see when a higher token rate took longer to finish.
+Find the longest tested prompt that met your first-token wait budget, or compare two saved generation summaries.
 
 ![Node 18+](https://img.shields.io/badge/node-18%2B-green) ![MIT](https://img.shields.io/badge/license-MIT-blue)
 
@@ -17,6 +17,16 @@ git clone https://github.com/thinx-pro/agent-preflight.git
 cd agent-preflight/plugins/decode-compare/skills/decode-compare/tool
 node bin/decode-compare.js examples/baseline.txt examples/candidate.txt
 ```
+
+## Find a prompt length within your wait budget
+
+From the tool directory run `node bin/decode-compare.js --wait-budget 5 examples/a6000-ttft.json`. The result has `"largestPassingTokens": 17000`. The 17K sample took 4.8 seconds and the 34K sample took 10.1 seconds.
+
+The example transcribes eight rounded depth labels from one community run. It uses decimal K for the labels and converts about 9.8 minutes to about 588 seconds. The author used synthetic filler, prompt caching off, and one observation per depth. Treat results close to a rounded boundary accordingly. [Original timing table and setup](https://www.reddit.com/r/LocalLLaMA/comments/1ycneq5/qwen435ba3b_on_a_single_rtx_a6000_48_gb_full_1m/)
+
+For your own table, fix the hardware, model, runtime, timing method, workload and cache state in `setup`. Use one row per measured prompt length in tokens. Record every repeat in `samples` as elapsed seconds to first token or as a failure, e.g. `[1.8, {"failed":"timeout"}]`. A depth qualifies when every attempt returned a first token within the inclusive budget. The report lists failed attempts and the slowest completed attempt at each depth. If none qualify, the largest passing depth is null. Exit 0 means the comparison completed. Invalid input exits 2.
+
+Only tested depths are compared. Cache states need separate tables. Measure answer quality and full task latency separately.
 
 ## Shortlist configurations by phase
 

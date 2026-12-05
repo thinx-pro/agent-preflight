@@ -298,7 +298,7 @@
       "name": "decode-compare",
       "source": "./plugins/decode-compare",
       "description": "Compare generation time and token rate across two saved local model runs",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "category": "models",
       "keywords": [
         "local-models",

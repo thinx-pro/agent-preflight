@@ -328,6 +328,17 @@ check('loop-placement legacy memory schema omits extended fields', () => {
     Object.keys(row).sort().join(',') === 'device,kvMiB,modelMiB');
 });
 
+for (const [seconds, largest, passing] of [[5, 17000, 3], [600, 993000, 8]]) {
+  check('decode-compare first-token budget ' + seconds, () => {
+    const bin = nodeBin('decode-compare');
+    const table = path.resolve(path.dirname(bin), '../examples/a6000-ttft.json');
+    const result = run('node', [bin, '--wait-budget', String(seconds), table]);
+    const report = JSON.parse(result.out);
+    return result.code === 0 && report.largestPassingTokens === largest &&
+      report.results.filter(row => row.withinBudget).length === passing;
+  });
+}
+
 for (const [name, shortlist] of [['rx7800xt', '5,6'], ['tie', 'A,B']]) {
   check('decode-compare phase shortlist: ' + name, () => {
     const bin = nodeBin('decode-compare');
