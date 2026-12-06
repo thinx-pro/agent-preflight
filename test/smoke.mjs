@@ -328,6 +328,19 @@ check('loop-placement legacy memory schema omits extended fields', () => {
     Object.keys(row).sort().join(',') === 'device,kvMiB,modelMiB');
 });
 
+for (const [fixture, code] of [['mixed', 2], ['positive', 0]]) {
+  check('decode-compare draft counts ' + fixture, () => {
+    const bin = nodeBin('decode-compare');
+    const table = path.resolve(path.dirname(bin), '../examples/draft-' + fixture + '.json');
+    const result = run('node', [bin, '--draft-counts', table]);
+    const report = JSON.parse(result.out);
+    if (result.code !== code) return false;
+    return fixture === 'mixed'
+      ? report.zero.join() === 'long' && report.unknown.join() === 'resume'
+      : report.positive.length === 2 && !report.zero.length && !report.unknown.length;
+  });
+}
+
 for (const [seconds, largest, passing] of [[5, 17000, 3], [600, 993000, 8]]) {
   check('decode-compare first-token budget ' + seconds, () => {
     const bin = nodeBin('decode-compare');

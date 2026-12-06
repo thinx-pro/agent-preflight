@@ -1,6 +1,6 @@
 # decode-compare
 
-Find the longest tested prompt that met your first-token wait budget, or compare two saved generation summaries.
+Check saved MTP draft counts across turns, find the longest tested prompt that met your first-token wait budget, or compare two saved generation summaries.
 
 ![Node 18+](https://img.shields.io/badge/node-18%2B-green) ![MIT](https://img.shields.io/badge/license-MIT-blue)
 
@@ -17,6 +17,14 @@ git clone https://github.com/thinx-pro/agent-preflight.git
 cd agent-preflight/plugins/decode-compare/skills/decode-compare/tool
 node bin/decode-compare.js examples/baseline.txt examples/candidate.txt
 ```
+
+## Check MTP draft counts before comparing speed
+
+Run `node bin/decode-compare.js --draft-counts examples/draft-mixed.json`. The synthetic example reports `"long"` under `zero` and `"resume"` under `unknown` (exit 2). Run the same command with `examples/draft-positive.json` for a passing control.
+
+List the turns where you expected MTP in `expectedTurns` before inspecting results. From the runtime evidence, transcribe one effective MTP-specific `draft_n` per turn. Use null when unavailable. Keep requested settings, suffix-draft counts, aggregate counters and accepted-token totals out of this field. A source with only startup-level evidence cannot supply per-turn counts.
+
+The command joins by exact turn ID. It lists zero counts even if other turns are missing. Exit 0 means every expected count was positive, 1 means complete observations with at least one zero, and 2 means incomplete or invalid input. A positive count alone cannot establish acceptance, acceleration or output quality. A Basalt contributor observed zero at the expert-cache ceiling on a 16 GB card. [Community observation](https://github.com/jesdga95/basalt/issues/1256)
 
 ## Find a prompt length within your wait budget
 

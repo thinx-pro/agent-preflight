@@ -1,0 +1,16 @@
+{
+  "expectedTurns": [
+    "short",
+    "long"
+  ],
+  "observations": [
+    {
+      "turn": "long",
+      "draft_n": 1
+    },
+    {
+      "turn": "short",
+      "draft_n": 3
+    }
+  ]
+}

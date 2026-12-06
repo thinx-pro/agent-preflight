@@ -1,0 +1,17 @@
+{
+  "expectedTurns": [
+    "short",
+    "long",
+    "resume"
+  ],
+  "observations": [
+    {
+      "turn": "short",
+      "draft_n": 3
+    },
+    {
+      "turn": "long",
+      "draft_n": 0
+    }
+  ]
+}

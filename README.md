@@ -42,7 +42,7 @@ From a terminal: `claude plugin marketplace add thinx-pro/agent-preflight`, then
 | Can my model count across its context window? | [context-count](plugins/context-count) | Check that both saved prompts match the fixture and compare their raw answers. |
 | Does my migrated prompt render the same text? | [prompt-fill](plugins/prompt-fill) | Fill local variables and compare against archived bytes. |
 | Which pages lost a table row or unit? | [page-retry](plugins/page-retry) | Compare pinned rows with a paginated text export. |
-| Why did the higher tok/s run finish later? | [decode-compare](plugins/decode-compare) | Compare generation summaries, shortlist settings, or find measured prompt lengths within a first-token wait budget. |
+| Why did the higher tok/s run finish later? | [decode-compare](plugins/decode-compare) | Check per-turn MTP draft counts, compare generation summaries, shortlist settings, or find measured prompt lengths within a first-token wait budget. |
 | **Secrets & access** | | |
 | "Did my agent log any of my API keys?" | `trace-scrub` | Finds keys and tokens in Claude Code, Codex, Gemini CLI, OpenCode, Cline/Roo and Aider session logs; redacts them in place if you say yes |
 | "Where are my OpenAI / Anthropic keys stored?" | `ai-key-map` | Every copy of every AI provider key on the machine, grouped by fingerprint, plus a rotation checklist |

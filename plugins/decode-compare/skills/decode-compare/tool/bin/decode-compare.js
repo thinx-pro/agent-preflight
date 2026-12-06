@@ -6,10 +6,23 @@ import { comparePhases } from '../src/phases.js';
 
 import { compareWait } from '../src/wait-budget.js';
 
+import { checkDraft } from '../src/draft.js';
+
 const paths = process.argv.slice(2);
-const usage = 'Usage: node bin/decode-compare.js BASELINE.txt CANDIDATE.txt\n       node bin/decode-compare.js --phases TABLE.json\n       node bin/decode-compare.js --wait-budget SECONDS TABLE.json';
+const usage = 'Usage: node bin/decode-compare.js BASELINE.txt CANDIDATE.txt\n       node bin/decode-compare.js --phases TABLE.json\n       node bin/decode-compare.js --wait-budget SECONDS TABLE.json\n       node bin/decode-compare.js --draft-counts TABLE.json';
 if (paths.length === 1 && paths[0] === '--help') {
   console.log(usage);
+} else if (paths[0] === '--draft-counts') {
+  try {
+    if (paths.length !== 2) throw Error(usage);
+    const report = checkDraft(JSON.parse(readFileSync(paths[1], 'utf8')));
+    console.log(JSON.stringify(report, null, 2));
+    if (report.unknown.length) process.exitCode = 2;
+    else if (report.zero.length) process.exitCode = 1;
+  } catch (error) {
+    console.error(error.message);
+    process.exitCode = 2;
+  }
 } else if (paths[0] === '--phases' || paths[0] === '--wait-budget') {
   try {
     const waitMode = paths[0] === '--wait-budget';

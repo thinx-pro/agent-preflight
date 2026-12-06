@@ -1,6 +1,6 @@
 ---
 name: decode-compare
-description: Compare two saved local model generation summaries when a model with higher tokens per second seems to finish later, or shortlist configurations by prefill and decode throughput, or find the largest measured prompt length within a first-token wait budget.
+description: Compare two saved local model generation summaries when a model with higher tokens per second seems to finish later, or shortlist configurations by prefill and decode throughput, or find the largest measured prompt length within a first-token wait budget, or check for zero or missing MTP draft counts across expected turns.
 ---
 
 Ask for baseline and candidate summary file paths in that order. Run the read-only command with Node 18+.
@@ -26,3 +26,5 @@ node "${CLAUDE_SKILL_DIR}/tool/bin/decode-compare.js" --wait-budget SECONDS TABL
 ```
 
 Report the largest qualifying tested depth (or none), attempt counts, failures and slowest completed time. Every repeat must meet the inclusive budget. Identify the cache state and approximate measurements. Keep untested lengths and quality outside the conclusion.
+
+For expected MTP turns, use the planned IDs and observed per-turn counts in the table described in tool/README.md. Run `node "${CLAUDE_SKILL_DIR}/tool/bin/decode-compare.js" --draft-counts TABLE.json`. Report zero and missing turns separately, including both on exit 2. Use only effective MTP-specific counters. Request per-turn evidence if the capture has only startup settings.
