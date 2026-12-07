@@ -1,6 +1,6 @@
 ---
 name: context-count
-description: Test whether a local model can still count matching records across a long prompt after a context window or KV cache change.
+description: Test whether a local model can read the final record or count matching records across a long prompt after a context window or KV cache change.
 ---
 
 Choose a row count and seed. Run `node "${CLAUDE_SKILL_DIR}/tool/bin/context-count.js" prompt 32 demo` to generate the complete synthetic prompt. Keep the expected answer out of the model conversation. Ask before sending the prompt to a provider or starting a model run.
@@ -10,3 +10,9 @@ Save the raw reply and run `node "${CLAUDE_SKILL_DIR}/tool/bin/context-count.js"
 When comparing two runs, ask for the saved input and raw reply from each. Run
 `node "${CLAUDE_SKILL_DIR}/tool/bin/context-count.js" compare ROWS SEED PROMPT_A ANSWER_A PROMPT_B ANSWER_B`.
 Report both observed counts and the expected count. Exit 2 means the inputs could not be compared. Matching prompt files verify the archived text only. Ask before writing files or starting either model.
+
+For a suspected missing prompt tail, generate the separate retrieval fixture with
+`node "${CLAUDE_SKILL_DIR}/tool/bin/context-count.js" tail-prompt ROWS SEED`.
+Archive the exact input. Grade each raw reply using
+`node "${CLAUDE_SKILL_DIR}/tool/bin/context-count.js" tail-grade ROWS SEED PROMPT.txt ANSWER.txt`.
+Report expected and observed references, digest and model package. A mismatch establishes a failed recall trial only.

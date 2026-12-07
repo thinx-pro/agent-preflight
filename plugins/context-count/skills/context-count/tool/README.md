@@ -46,3 +46,15 @@ Row counts measure records. Measure tokens with the model's own tokenizer. Synth
 ## License
 
 MIT.
+
+## Check the end of a long prompt
+
+A model package upgrade can change which part of a long prompt is available to the model. The [Basalt user report](https://github.com/jesdga95/basalt/issues/1540) motivated this separate recall task. Its instruction appears first, and the requested reference appears on the last record.
+
+```sh
+node bin/context-count.js tail-prompt 32 demo > trial.txt
+node bin/context-count.js tail-grade 32 demo trial.txt examples/tail-correct.txt
+node bin/context-count.js tail-grade 32 demo trial.txt examples/tail-previous.txt
+```
+
+The synthetic control returns 0 for `389c97b3a65e`. The second reply copies the penultimate reference and returns 1. An altered archived prompt or unreadable file returns 2. For your own trial, choose a fresh seed, save the exact generated input and grade the raw reply from each configuration. Keep model package, runtime, tokenizer, token count and context limit alongside each run. A wrong reference alone cannot identify where the error occurred.
