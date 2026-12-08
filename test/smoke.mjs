@@ -440,6 +440,15 @@ for (const [file, code] of [['tail-correct.txt', 0], ['tail-previous.txt', 1]]) 
   });
 }
 
+for (const [answer, code] of [['row16-correct', 0], ['tail-correct', 1]]) {
+  check('context-count middle row: ' + answer, () => {
+    const bin = nodeBin('context-count');
+    const example = name => path.resolve(path.dirname(bin), '../examples', name + '.txt');
+    const r = run('node', [bin, 'row-grade', '32', 'demo', '16', example('row16-prompt'), example(answer)]);
+    return r.code === code && JSON.parse(r.out).expected === '6e6cb5ae8681';
+  });
+}
+
 check('token-blame audits every synthetic cache pause and its outcome', () => {
   const tool = path.dirname(path.dirname(nodeBin('token-blame')));
   const expected = JSON.parse(fs.readFileSync(path.join(tool, 'examples', 'expected.json'), 'utf8'));

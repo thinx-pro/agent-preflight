@@ -1,6 +1,6 @@
 # context-count
 
-Generate a reproducible long prompt and score a model's ability to count matching records across it.
+Check which positions your model can retrieve from a long prompt, or ask it to count matching records.
 
 ![Offline](https://img.shields.io/badge/runs-offline-green)
 
@@ -58,3 +58,14 @@ node bin/context-count.js tail-grade 32 demo trial.txt examples/tail-previous.tx
 ```
 
 The synthetic control returns 0 for `389c97b3a65e`. The second reply copies the penultimate reference and returns 1. An altered archived prompt or unreadable file returns 2. For your own trial, choose a fresh seed, save the exact generated input and grade the raw reply from each configuration. Keep model package, runtime, tokenizer, token count and context limit alongside each run. A wrong reference alone cannot identify where the error occurred.
+
+## Probe a specific record
+
+Hold the seed and size fixed and change the requested row to probe the beginning, middle or end. The instruction changes while the numbered records stay identical.
+
+```sh
+node bin/context-count.js row-prompt 32 demo 16
+node bin/context-count.js row-grade 32 demo 16 examples/row16-prompt.txt examples/row16-correct.txt
+```
+
+The synthetic middle-row answer is `6e6cb5ae8681`. Substitute `examples/tail-correct.txt` to see a valid final-row reference fail the middle-row trial. The grader checks the complete archived prompt before scoring. Exit 0 means correct, 1 means wrong or malformed, and 2 means invalid input. Rows are one-based. Start a fresh conversation for each position and keep the raw replies. A failed trial alone cannot identify a truncation boundary.

@@ -16,3 +16,8 @@ For a suspected missing prompt tail, generate the separate retrieval fixture wit
 Archive the exact input. Grade each raw reply using
 `node "${CLAUDE_SKILL_DIR}/tool/bin/context-count.js" tail-grade ROWS SEED PROMPT.txt ANSWER.txt`.
 Report expected and observed references, digest and model package. A mismatch establishes a failed recall trial only.
+
+For position-specific recall, use `node "${CLAUDE_SKILL_DIR}/tool/bin/context-count.js" row-prompt ROWS SEED ROW`.
+Keep the seed and row count fixed. Start a fresh trial for each requested position.
+Grade its own archived prompt with `node "${CLAUDE_SKILL_DIR}/tool/bin/context-count.js" row-grade ROWS SEED ROW PROMPT.txt ANSWER.txt`.
+Report the one-based row, prompt digest and outcome per trial.
