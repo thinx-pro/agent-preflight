@@ -112,7 +112,7 @@ test('summarize + histogram', () => {
 
 test('CLI: --help, --version, bad option', () => {
   assert.match(execFileSync('node', [cli, '--help'], { encoding: 'utf8' }), /Usage/);
-  assert.equal(execFileSync('node', [cli, '--version'], { encoding: 'utf8' }).trim(), '0.1.1');
+  assert.equal(execFileSync('node', [cli, '--version'], { encoding: 'utf8' }).trim(), JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url))).version);
   const bad = spawnSync('node', [cli, '--nope'], { encoding: 'utf8' });
   assert.equal(bad.status, 2);
   assert.match(bad.stderr, /unknown option/);

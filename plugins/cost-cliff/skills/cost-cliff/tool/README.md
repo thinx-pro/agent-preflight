@@ -22,6 +22,12 @@ node bin/cost-cliff.js test/fixtures --since all --json
 npm test
 ```
 
+## Cost per accepted task
+
+Run `node bin/cost-cliff.js --paired-tasks examples/paired-tasks.json`. The synthetic auto route spends $1.50 for one accepted task and takes 10 human rework minutes. Fixed spends $2.40 for two accepted tasks ($1.20 each) and takes 6 minutes.
+
+Copy the example. Pair the same starting snapshot and acceptance criterion under two named routes for every task. Enter total USD cents across attempts, whole human rework minutes and a boolean verdict for each route. Keep billing basis and observation window consistent. Each route's total spend includes failed tasks and retries. Divide by accepted tasks, returning null when none passed. Human time is reported separately. The tool trusts the supplied measurements and verdicts. Two synthetic tasks illustrate the arithmetic only.
+
 ## Comparing a rate change
 
 Copy the example, name the model and billing tier in `scope`, and enter your own before/after USD prices per million tokens. Supply total input including cache reads, the cached subset, and total billable output including billable thinking once. The report charges each token once and gives the signed USD change per bucket. Keep a single model and flat tier per scenario. Storage, cache writes at a separate rate, subscriptions, discounts and long-context tiers require a different calculation. The synthetic prices are illustrative. This mode reads only the scenario file.

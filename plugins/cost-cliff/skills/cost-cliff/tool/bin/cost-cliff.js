@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { summarizePairs } from '../src/paired-tasks.js';
 import { compareRates } from '../src/rate-change.js';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -18,6 +19,7 @@ tables, including prompt-length tiers (the Haiku 5.5 100K line, the GPT-6
 
 Usage
   cost-cliff [paths...] [options]
+  cost-cliff --paired-tasks file.json      compare spend per accepted task and rework minutes
   cost-cliff --rate-change scenario.json   compare flat USD rates on fixed token counts
 
   With no paths, reads ~/.claude/projects and ~/.codex/sessions.
@@ -80,13 +82,14 @@ function sinceToMs(s, now = Date.now()) {
 
 function main() {
   const args = process.argv.slice(2);
-  if (args.includes('--rate-change')) {
+  const mode = args.includes('--paired-tasks') ? '--paired-tasks' : '--rate-change';
+  if (args.includes(mode)) {
     try {
-      if (args.length !== 2 || args[0] !== '--rate-change' || args[1].startsWith('-')) {
-        throw new Error('usage: cost-cliff --rate-change scenario.json');
+      if (args.length !== 2 || args[0] !== mode || args[1].startsWith('-')) {
+        throw new Error('usage: cost-cliff ' + mode + ' scenario.json');
       }
       const scenario = JSON.parse(fs.readFileSync(args[1], 'utf8'));
-      console.log(JSON.stringify(compareRates(scenario), null, 2));
+      console.log(JSON.stringify(mode === '--paired-tasks' ? summarizePairs(scenario) : compareRates(scenario), null, 2));
     } catch (error) {
       console.error('cost-cliff: ' + error.message);
       process.exitCode = 2;

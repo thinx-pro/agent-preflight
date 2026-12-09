@@ -470,6 +470,18 @@ check('control: token-blame reports no pauses or rebuilds for a clean session', 
   return r.code === 0 && report.pauses.count === expected.clean.count && report.rebuilds.count === expected.clean.rebuilds;
 });
 
+for (const allAccepted of [false, true]) {
+  check('cost-cliff paired tasks, all accepted = ' + allAccepted, () => {
+    const bin = nodeBin('cost-cliff');
+    const fixture = JSON.parse(fs.readFileSync(path.resolve(path.dirname(bin), '../examples/paired-tasks.json')));
+    if (allAccepted) fixture.tasks[0].runs[1].accepted = true;
+    const file = write('pair.json', JSON.stringify(fixture));
+    const result = run('node', [bin, '--paired-tasks', file]);
+    const auto = JSON.parse(result.out).routes[1];
+    return result.code === 0 && auto.reworkMinutes === 10 && auto.centsPerAccepted === (allAccepted ? 75 : 150);
+  });
+}
+
 let failed = 0;
 for (const [name, fn] of checks) {
   let ok = false;

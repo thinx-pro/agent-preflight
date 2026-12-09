@@ -1,6 +1,6 @@
 {
   "name": "cost-cliff",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Replay your Claude Code / Codex sessions on other models' price tables, including the 100K / 272K prompt-length cliffs.",
   "type": "module",
   "bin": {

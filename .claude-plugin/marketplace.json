@@ -104,7 +104,7 @@
       "name": "cost-cliff",
       "source": "./plugins/cost-cliff",
       "description": "Compare a price change on fixed token usage or replay coding sessions across model prices",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "category": "cost",
       "keywords": [
         "cost",

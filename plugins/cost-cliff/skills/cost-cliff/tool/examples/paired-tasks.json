@@ -1,0 +1,11 @@
+{
+  "routes": ["fixed", "auto"],
+  "tasks": [
+    {"id":"export","criterion":"CSV round-trips quoted fields","runs":[
+      {"route":"fixed","spendCents":120,"reworkMinutes":3,"accepted":true},
+      {"route":"auto","spendCents":60,"reworkMinutes":8,"accepted":false}]},
+    {"id":"filter","criterion":"Clearing filter restores all rows","runs":[
+      {"route":"auto","spendCents":90,"reworkMinutes":2,"accepted":true},
+      {"route":"fixed","spendCents":120,"reworkMinutes":3,"accepted":true}]}
+  ]
+}

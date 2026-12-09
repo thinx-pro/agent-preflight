@@ -1,6 +1,6 @@
 ---
 name: cost-cliff
-description: Replay the user's own Claude Code and Codex session logs against other models' price tables, including long-prompt price tiers that list prices hide, to see which model would really have been cheapest for their work. Also compare two flat rate cards on the same usage when a provider changes prices. Use when the user asks "would Haiku / Sonnet / GPT have been cheaper?", "what did my sessions cost?", is choosing a model for agent work, or wonders why a cheap model's bill came out high.
+description: Replay the user's own Claude Code and Codex session logs against other models' price tables, including long-prompt price tiers that list prices hide, to see which model would really have been cheapest for their work. Compare spend per accepted task and human rework across two routes. Also compare two flat rate cards on the same usage when a provider changes prices. Use when the user asks "would Haiku / Sonnet / GPT have been cheaper?", "what did my sessions cost?", is choosing a model for agent work, or wonders why a cheap model's bill came out high.
 ---
 
 # cost-cliff
@@ -37,3 +37,7 @@ node "${CLAUDE_SKILL_DIR}/tool/bin/cost-cliff.js" --rate-change "${CLAUDE_SKILL_
 ```
 
 Report the named scope, both USD totals and the signed change by bucket. Ask for missing rates, the cached subset and total billable output before estimating a real workload. Label example values as synthetic. This mode needs no session logs, account access or API calls. Ask before saving a new scenario.
+
+## Compare two routes on the same tasks
+
+Run `node "${CLAUDE_SKILL_DIR}/tool/bin/cost-cliff.js" --paired-tasks "${CLAUDE_SKILL_DIR}/tool/examples/paired-tasks.json"` for a synthetic example. For a real comparison request the paired observations, shared acceptance criteria and consistent USD billing basis. Report each route's total spend, accepted count, cost per accepted task and human rework minutes. Explain a null unit cost as zero accepted tasks. Ask before writing a scenario.

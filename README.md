@@ -52,7 +52,7 @@ From a terminal: `claude plugin marketplace add thinx-pro/agent-preflight`, then
 | "Does this page hide instructions for AI?" | `cloak-diff` | Text people can't see but agents read (hidden prompt injection), crawler-only content |
 | "What did the agent send out this week?" | `agent-trail` (skill: outbound-check) | Form posts, pushes, publishes and messages from your transcripts; asks before government, bank or health sites |
 | **Cost** | | |
-| "Would Haiku have been cheaper for my sessions?" | `cost-cliff` | Replays session costs and compares two rate cards on fixed usage, including cache reads |
+| "Would Haiku have been cheaper for my sessions?" | `cost-cliff` | Compares cost per accepted task and human rework, replays session costs, and compares rate cards |
 | "Where did my tokens go? Did stepping away rebuild my cache?" | [token-blame](plugins/token-blame) | Main thread vs each subagent type, inherited expensive models, per-pause TTL evidence, rebuilds and list-price premiums |
 | "I'm leaving this running overnight." | `nightcap` (skill: overnight-preflight) | Pinned tiers, a hard dollar cap and a morning report for paid tools and side effects |
 | "What agent processes are still running?" | `agent-ps` | Sessions, daemons, runaway test loops, secret env var names held, old versions eating disk |
