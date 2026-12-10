@@ -482,6 +482,16 @@ for (const allAccepted of [false, true]) {
   });
 }
 
+for (const [route, switches, fraction] of [['auto', 2, 0.1], ['fixed', 0, 0.8]]) {
+  check('cost-cliff cache evidence for ' + route, () => {
+    const bin = nodeBin('cost-cliff');
+    const file = path.resolve(path.dirname(bin), '../examples/cache-pairs.json');
+    const result = run('node', [bin, '--paired-tasks', file]);
+    const { cache } = JSON.parse(result.out).routes.find(row => row.route === route);
+    return result.code === 0 && cache.providerSwitches === switches && cache.readFraction === fraction;
+  });
+}
+
 let failed = 0;
 for (const [name, fn] of checks) {
   let ok = false;

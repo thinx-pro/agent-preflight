@@ -1,0 +1,92 @@
+{
+  "routes": [
+    "fixed",
+    "auto"
+  ],
+  "tasks": [
+    {
+      "id": "export",
+      "criterion": "CSV round-trips quoted fields",
+      "runs": [
+        {
+          "route": "fixed",
+          "spendCents": 120,
+          "reworkMinutes": 3,
+          "accepted": true,
+          "requests": [
+            {
+              "provider": "alpha",
+              "inputTokens": 100,
+              "cacheReadTokens": 0
+            },
+            {
+              "provider": "alpha",
+              "inputTokens": 900,
+              "cacheReadTokens": 800
+            }
+          ]
+        },
+        {
+          "route": "auto",
+          "spendCents": 60,
+          "reworkMinutes": 8,
+          "accepted": false,
+          "requests": [
+            {
+              "provider": "alpha",
+              "inputTokens": 100,
+              "cacheReadTokens": 0
+            },
+            {
+              "provider": "beta",
+              "inputTokens": 900,
+              "cacheReadTokens": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "filter",
+      "criterion": "Clearing filter restores all rows",
+      "runs": [
+        {
+          "route": "auto",
+          "spendCents": 90,
+          "reworkMinutes": 2,
+          "accepted": true,
+          "requests": [
+            {
+              "provider": "alpha",
+              "inputTokens": 100,
+              "cacheReadTokens": 0
+            },
+            {
+              "provider": "beta",
+              "inputTokens": 900,
+              "cacheReadTokens": 100
+            }
+          ]
+        },
+        {
+          "route": "fixed",
+          "spendCents": 120,
+          "reworkMinutes": 3,
+          "accepted": true,
+          "requests": [
+            {
+              "provider": "alpha",
+              "inputTokens": 100,
+              "cacheReadTokens": 0
+            },
+            {
+              "provider": "alpha",
+              "inputTokens": 900,
+              "cacheReadTokens": 800
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

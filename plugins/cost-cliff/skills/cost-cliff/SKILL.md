@@ -41,3 +41,5 @@ Report the named scope, both USD totals and the signed change by bucket. Ask for
 ## Compare two routes on the same tasks
 
 Run `node "${CLAUDE_SKILL_DIR}/tool/bin/cost-cliff.js" --paired-tasks "${CLAUDE_SKILL_DIR}/tool/examples/paired-tasks.json"` for a synthetic example. For a real comparison request the paired observations, shared acceptance criteria and consistent USD billing basis. Report each route's total spend, accepted count, cost per accepted task and human rework minutes. Explain a null unit cost as zero accepted tasks. Ask before writing a scenario.
+
+For a cache comparison, run `node "${CLAUDE_SKILL_DIR}/tool/bin/cost-cliff.js" --paired-tasks "${CLAUDE_SKILL_DIR}/tool/examples/cache-pairs.json"`. Request chronological normalized request records for every run. Report cache-read tokens over total input and within-run provider changes alongside accepted-task cost. Distinguish observed changes from their possible causes.

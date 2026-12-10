@@ -19,7 +19,7 @@ tables, including prompt-length tiers (the Haiku 5.5 100K line, the GPT-6
 
 Usage
   cost-cliff [paths...] [options]
-  cost-cliff --paired-tasks file.json      compare spend per accepted task and rework minutes
+  cost-cliff --paired-tasks file.json      compare accepted-task cost, rework and optional request cache usage
   cost-cliff --rate-change scenario.json   compare flat USD rates on fixed token counts
 
   With no paths, reads ~/.claude/projects and ~/.codex/sessions.

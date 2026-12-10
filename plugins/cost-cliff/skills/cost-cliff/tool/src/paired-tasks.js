@@ -1,3 +1,5 @@
+import { addRequestCache } from './request-cache.js';
+
 // Each task has one observation per route, including spend on unsuccessful work.
 export function summarizePairs(plan) {
   const label = value => typeof value === 'string' && value.trim() === value && value.length > 0;
@@ -7,6 +9,9 @@ export function summarizePairs(plan) {
   }
   if (!Array.isArray(plan.tasks) || !plan.tasks.length) throw new Error('supply at least one paired task');
   const totals = routes.map(route => ({ route, spendCents: 0, reworkMinutes: 0, accepted: 0 }));
+  // Once any run supplies cache evidence, require comparable coverage for both routes.
+  const includeCache = plan.tasks.some(task => Array.isArray(task?.runs) &&
+    task.runs.some(run => run && Object.hasOwn(run, 'requests')));
   const seen = new Set();
   for (const task of plan.tasks) {
     if (!label(task?.id) || seen.has(task.id)) throw new Error('task IDs must be distinct and nonempty');
@@ -22,6 +27,7 @@ export function summarizePairs(plan) {
         }
         total[key] += run[key];
       }
+      if (includeCache) addRequestCache(total, run.requests);
       if (run.accepted) total.accepted++;
     }
   }

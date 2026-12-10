@@ -22,6 +22,13 @@ node bin/cost-cliff.js test/fixtures --since all --json
 npm test
 ```
 
+## Compare cache use alongside accepted-task cost
+
+From this directory run `node bin/cost-cliff.js --paired-tasks examples/cache-pairs.json`.
+The synthetic fixed route reads 1,600 of 2,000 input tokens from cache (80%) with zero provider switches. The auto route reads 200 of 2,000 (10%) with two switches. Their observed costs per accepted task are 120 and 150 cents respectively.
+
+Add a chronological `requests` array to every run, including failed attempts. Use one model and session per run. Supply the observed provider, total input including cache reads, and the cached-read subset. Supply explicit zeros for measured zeros. The fraction divides summed cache reads by summed input and is null for zero input. Switch counts reset at each run. Omit the arrays everywhere for cost-only results. These normalized records require measured billing and cache data from the caller. Switches alone cannot establish why reads or charges changed.
+
 ## Cost per accepted task
 
 Run `node bin/cost-cliff.js --paired-tasks examples/paired-tasks.json`. The synthetic auto route spends $1.50 for one accepted task and takes 10 human rework minutes. Fixed spends $2.40 for two accepted tasks ($1.20 each) and takes 6 minutes.
