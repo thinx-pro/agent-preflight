@@ -1,6 +1,6 @@
 ---
 name: cost-cliff
-description: Replay the user's own Claude Code and Codex session logs against other models' price tables, including long-prompt price tiers that list prices hide, to see which model would really have been cheapest for their work. Compare spend per accepted task and human rework across two routes. Also compare two flat rate cards on the same usage when a provider changes prices. Use when the user asks "would Haiku / Sonnet / GPT have been cheaper?", "what did my sessions cost?", is choosing a model for agent work, or wonders why a cheap model's bill came out high.
+description: Replay the user's own Claude Code and Codex session logs against other models' price tables, including long-prompt price tiers that list prices hide, to see which model would really have been cheapest for their work. Compare spend per accepted task and human rework across two routes. Also compare two flat rate cards on the same usage when a provider changes prices. Check which billing route a client used after a quota failure or revoked grant. Use when the user asks "would Haiku / Sonnet / GPT have been cheaper?", "what did my sessions cost?", is choosing a model for agent work, or wonders why a cheap model's bill came out high.
 ---
 
 # cost-cliff
@@ -43,3 +43,7 @@ Report the named scope, both USD totals and the signed change by bucket. Ask for
 Run `node "${CLAUDE_SKILL_DIR}/tool/bin/cost-cliff.js" --paired-tasks "${CLAUDE_SKILL_DIR}/tool/examples/paired-tasks.json"` for a synthetic example. For a real comparison request the paired observations, shared acceptance criteria and consistent USD billing basis. Report each route's total spend, accepted count, cost per accepted task and human rework minutes. Explain a null unit cost as zero accepted tasks. Ask before writing a scenario.
 
 For a cache comparison, run `node "${CLAUDE_SKILL_DIR}/tool/bin/cost-cliff.js" --paired-tasks "${CLAUDE_SKILL_DIR}/tool/examples/cache-pairs.json"`. Request chronological normalized request records for every run. Report cache-read tokens over total input and within-run provider changes alongside accepted-task cost. Distinguish observed changes from their possible causes.
+
+## Check a saved fallback receipt
+
+Run `node "${CLAUDE_SKILL_DIR}/tool/bin/cost-cliff.js" --fallback plan.json receipt.json`. Ask for the independently saved allowed route and a complete normalized post-trigger attempt history. Use aliases for accounts. Report attempt numbers and mismatched fields, or an incomplete input error. A matching receipt describes the supplied attempts only. Never request API keys or initiate retries.

@@ -1,0 +1,9 @@
+{
+  "caseId": "sample-01",
+  "trigger": "quota-exhausted",
+  "allowed": {
+    "provider": "demo",
+    "account": "work",
+    "billing": "subscription"
+  }
+}

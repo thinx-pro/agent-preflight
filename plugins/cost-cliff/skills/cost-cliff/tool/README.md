@@ -22,6 +22,19 @@ node bin/cost-cliff.js test/fixtures --since all --json
 npm test
 ```
 
+## Check a billing fallback
+
+Save the intended route before a quota or authorization failure. Compare it with a separate receipt for the same case and trigger. This catches a retry on a paid API key even when the provider and account alias stay the same.
+
+```sh
+node bin/cost-cliff.js --fallback examples/fallback-plan.json examples/fallback-switch.json
+node bin/cost-cliff.js --fallback examples/fallback-plan.json examples/fallback-clean.json
+```
+
+The synthetic switch reports attempt 2, field `billing` (exit 1). The clean receipt exits 0. Invalid or incomplete input exits 2. Use `allowed: null` for a stop-only plan. Otherwise specify a provider alias, account alias and billing method (`subscription` or `api-key`). Either plan permits stopping without another request.
+
+Use one receipt per event (`quota-exhausted` or `authorization-revoked`). Include every subsequent inference attempt, including failed retries, up to the terminal state (`completed`, `failed` or `stopped`). Supply non-secret aliases only. Set `complete` to true only after checking capture coverage. The result depends on those supplied records. It measures neither charges nor quota units and does not verify a client's credentials.
+
 ## Compare cache use alongside accepted-task cost
 
 From this directory run `node bin/cost-cliff.js --paired-tasks examples/cache-pairs.json`.

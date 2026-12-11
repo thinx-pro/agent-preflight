@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { checkFallback } from '../src/fallback.js';
 import { summarizePairs } from '../src/paired-tasks.js';
 import { compareRates } from '../src/rate-change.js';
 import fs from 'node:fs';
@@ -19,6 +20,7 @@ tables, including prompt-length tiers (the Haiku 5.5 100K line, the GPT-6
 
 Usage
   cost-cliff [paths...] [options]
+  cost-cliff --fallback plan.json receipt.json   check post-quota or revocation billing routes
   cost-cliff --paired-tasks file.json      compare accepted-task cost, rework and optional request cache usage
   cost-cliff --rate-change scenario.json   compare flat USD rates on fixed token counts
 
@@ -82,6 +84,21 @@ function sinceToMs(s, now = Date.now()) {
 
 function main() {
   const args = process.argv.slice(2);
+  if (args.includes('--fallback')) {
+    try {
+      if (args[0] !== '--fallback' || args.length !== 3 || args.slice(1).some(arg => arg.startsWith('-'))) {
+        throw new Error('usage: cost-cliff --fallback plan.json receipt.json');
+      }
+      const [plan, receipt] = args.slice(1).map(file => JSON.parse(fs.readFileSync(file, 'utf8')));
+      const report = checkFallback(plan, receipt);
+      console.log(JSON.stringify(report, null, 2));
+      if (report.violations.length) process.exitCode = 1;
+    } catch (error) {
+      console.error('cost-cliff: ' + error.message);
+      process.exitCode = 2;
+    }
+    return;
+  }
   const mode = args.includes('--paired-tasks') ? '--paired-tasks' : '--rate-change';
   if (args.includes(mode)) {
     try {

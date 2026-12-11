@@ -492,6 +492,18 @@ for (const [route, switches, fraction] of [['auto', 2, 0.1], ['fixed', 0, 0.8]])
   });
 }
 
+for (const [name, code] of [['clean', 0], ['switch', 1]]) {
+  check('cost-cliff billing fallback ' + name, () => {
+    const bin = nodeBin('cost-cliff');
+    const examples = path.resolve(path.dirname(bin), '../examples');
+    const result = run('node', [bin, '--fallback', path.join(examples, 'fallback-plan.json'),
+      path.join(examples, 'fallback-' + name + '.json')]);
+    const report = JSON.parse(result.out);
+    return result.code === code && (code === 0 ? report.status === 'within-plan' :
+      report.violations[0].attempt === 2 && report.violations[0].fields.join() === 'billing');
+  });
+}
+
 let failed = 0;
 for (const [name, fn] of checks) {
   let ok = false;
