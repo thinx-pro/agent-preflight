@@ -33,6 +33,14 @@ node bin/commit-scope.js --repo ../task-checkout --base "$task_start" --allow ex
 
 Use `--head <commit>` to pin a reviewed delivery; otherwise the tool resolves HEAD at invocation. The policy path is relative to where you invoke the tool. Policy entries are case-sensitive, repository-relative literal paths. A trailing slash matches descendants of that directory. For example, `src/` covers `src/app.js`, but not `src-backup/app.js` or a file literally named `src`. An empty array permits no changed paths.
 
+## Review pending files before continuing a restored conversation
+
+Run `node bin/commit-scope.js pending --repo ../task-checkout --allow examples/scope.json --json`.
+Each row contains a root-relative path, its Git two-column status and the policy decision.
+Try `node examples/demo.mjs --pending`: the staged page is allowed and the untracked roadmap is flagged (exit 1). Add `--control` to see only the staged page (exit 0).
+This snapshot includes existing user edits. It cannot attribute changes to a session.
+Ignored untracked files and external jobs are outside coverage. Submodules appear at their parent path.
+
 ## Check the worktree after resume
 
 A [Gemini CLI release](https://github.com/google-gemini/gemini-cli/releases/tag/v0.70.0) addressed worktree selection after authentication restart. Two worktrees can have identical commits and different pending files. Capture the expected checkout on the same machine before handing off:

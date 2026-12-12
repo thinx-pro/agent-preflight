@@ -62,7 +62,7 @@ From a terminal: `claude plugin marketplace add thinx-pro/agent-preflight`, then
 | "Is the Rust port equivalent to the old one?" | `port-diff` (skill: port-verify) | Runs old and new on the same inputs, normalizes noise, grades BREAK / DIFF / SAME |
 | "Walk through this README like a new user." | `readme-walk` | Follows the README literally in a clean copy and writes a friction log |
 | **Models** | | |
-| "Did the agent commit files outside the plan?" | `commit-scope` | Checks the resumed worktree before editing and the agreed paths after delivery. [Try the demo](plugins/commit-scope/skills/commit-scope/tool/README.md). |
+| "Did the agent commit files outside the plan?" | `commit-scope` | Checks the resumed worktree, flags pending files outside the plan, and verifies committed paths after delivery. [Try the demo](plugins/commit-scope/skills/commit-scope/tool/README.md). |
 | "Does my local model do tool calls properly?" | `toolcall-smoke` | Run 20 endpoint cases or [replay a saved response offline](plugins/toolcall-smoke/skills/toolcall-smoke/tool/README-replay.md) |
 | "How often does this loop cross GPUs?" | [loop-placement](plugins/loop-placement) | Compare proposed layer splits and find GPU memory jumps across microbatch settings or inspect startup buffers |
 | "How much disk for these model shards?" | [shard-budget](plugins/shard-budget) | Count unique indexed weight bytes before downloading |

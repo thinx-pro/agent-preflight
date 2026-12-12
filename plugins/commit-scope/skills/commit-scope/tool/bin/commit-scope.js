@@ -7,6 +7,7 @@ import { parseArgs, TextDecoder } from 'node:util';
 const help = `Usage: commit-scope --base <start-commit> --allow <policy.json>
                     [--head <end-commit>] [--repo <dir>] [--json]
 
+       commit-scope pending --allow <policy.json> [--repo <dir>] [--json]
        commit-scope worktree [--repo <dir>] [--expect <wt1 fingerprint>]
 
 Capture the assigned worktree before dispatch. Run again from the resumed
@@ -121,6 +122,32 @@ function worktree(args) {
   return matches ? 0 : 1;
 }
 
+function pending(args) {
+  const { values } = parseArgs({ args, options: {
+    repo: { type: 'string', default: '.' }, allow: { type: 'string' },
+    json: { type: 'boolean' }, help: { type: 'boolean', short: 'h' },
+  } });
+  if (values.help) { console.log(help); return 0; }
+  if (!values.allow) throw new Error('Supply --allow <policy.json>');
+  const policy = readPolicy(values.allow);
+  const output = git(values.repo, ['--no-optional-locks', 'status', '--porcelain=v1', '-z',
+    '--no-renames', '--untracked-files=all', '--ignore-submodules=none']).stdout;
+  const records = decode(output).split('\0');
+  if (records.pop() !== '') throw new Error('Incomplete Git status');
+  const changes = records.map(record => {
+    if (record.length < 4 || record[2] !== ' ') throw new Error('Malformed Git status');
+    const path = record.slice(3);
+    return { status: record.slice(0, 2), path, allowed: inScope(path, policy) };
+  });
+  const outOfScope = changes.filter(row => !row.allowed).length;
+  if (values.json) console.log(JSON.stringify({ changed: changes.length, outOfScope, changes }));
+  else {
+    console.log(`Pending scope: ${outOfScope} out of scope / ${changes.length} changed`);
+    for (const row of changes) console.log(`${row.allowed ? 'OK ' : 'OUT'} ${row.status} ${JSON.stringify(row.path)}`);
+  }
+  return outOfScope ? 1 : 0;
+}
+
 function main() {
   const { values } = parseArgs({ options: {
     base: { type: 'string' }, head: { type: 'string', default: 'HEAD' },
@@ -155,7 +182,8 @@ function main() {
 }
 
 try {
-  process.exitCode = process.argv[2] === 'worktree' ? worktree(process.argv.slice(3)) : main();
+  const command = new Map([['worktree', worktree], ['pending', pending]]).get(process.argv[2]);
+  process.exitCode = command ? command(process.argv.slice(3)) : main();
 } catch (error) {
   console.error(`commit-scope: ${error.message}`);
   process.exitCode = 2;

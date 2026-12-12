@@ -39,6 +39,12 @@ function demo() {
     mkdirSync(join(repo, 'docs'));
     writeFileSync(join(repo, 'docs', 'roadmap.md'), '# An unrelated edit\n');
   }
+  if (process.argv.includes('--pending')) {
+    git('add', 'src/page.js');
+    return spawnSync(process.execPath, [fileURLToPath(new URL('../bin/commit-scope.js', here)),
+      'pending', '--allow', fileURLToPath(new URL('scope.json', here))],
+      { cwd: delivery, stdio: 'inherit' }).status ?? 2;
+  }
   git('add', '.');
   git('commit', '-qm', 'Executor delivery');
   console.error(`git status --porcelain: ${git('status', '--porcelain') || '(empty)'}`);

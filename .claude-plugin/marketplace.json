@@ -262,7 +262,7 @@
       "name": "commit-scope",
       "source": "./plugins/commit-scope",
       "description": "Check the resumed Git worktree and the paths changed by a coding agent",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "category": "verify",
       "keywords": [
         "git",

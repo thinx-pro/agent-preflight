@@ -273,6 +273,17 @@ for (const [args, code, expected] of [
   });
 }
 
+for (const [args, code, expected] of [
+  [[], 1, 'OUT ?? "docs/roadmap.md"'],
+  [['--control'], 0, 'Pending scope: 0 out of scope / 1 changed'],
+]) {
+  check('commit-scope pending: ' + expected, () => {
+    const tool = path.dirname(path.dirname(nodeBin('commit-scope')));
+    const r = run('node', [path.join(tool, 'examples/demo.mjs'), '--pending', ...args]);
+    return r.code === code && r.out.includes(expected);
+  });
+}
+
 for (const [budget, code, shortfall] of [[1023, 1, 1], [1024, 0, 0]]) {
   check('shard-budget with ' + budget + ' bytes', () => {
     const bin = nodeBin('shard-budget');

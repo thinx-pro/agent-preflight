@@ -169,3 +169,32 @@ test('counts a changed gitlink despite diff.ignoreSubmodules in local config', t
   assert.equal(r.status, 1, r.stderr);
   assert.deepEqual(JSON.parse(r.stdout).changes, [{ status: 'M', path: 'vendor', allowed: false }]);
 });
+
+test('pending includes both sides of staged moves, mixed edits and individual untracked files', t => {
+  const f = fixture(t);
+  f.git('mv', 'protected.txt', 'src/moved');
+  f.put('src/moved', 'modified after staging');
+  f.put('notes/weird\nname', 'new');
+  f.put('src/start.js', 'pending');
+  f.put('.git/info/exclude', 'hidden.log\n');
+  f.put('hidden.log', 'ignored');
+  const policy = join(f.dir, '.git', 'scope.json');
+  writeFileSync(policy, JSON.stringify(['src/']));
+  const r = spawnSync(process.execPath, [cli, 'pending', '--repo', join(f.dir, 'src'),
+    '--allow', policy, '--json'], { encoding: 'utf8' });
+  assert.equal(r.status, 1, r.stderr);
+  const report = JSON.parse(r.stdout);
+  assert.equal(report.outOfScope, 2);
+  assert.deepEqual(report.changes.map(c => [c.path, c.status]).sort(), [
+    ['notes/weird\nname', '??'], ['protected.txt', 'D '], ['src/moved', 'AM'], ['src/start.js', ' M'],
+  ]);
+});
+
+test('pending accepts an empty workspace and rejects a missing policy', t => {
+  const f = fixture(t);
+  const policy = join(f.dir, '.git', 'scope.json');
+  const run = () => spawnSync(process.execPath, [cli, 'pending', '--repo', f.dir, '--allow', policy, '--json']);
+  assert.equal(run().status, 2);
+  writeFileSync(policy, '[]');
+  assert.deepEqual(JSON.parse(run().stdout), { changed: 0, outOfScope: 0, changes: [] });
+});
