@@ -47,3 +47,7 @@ For a cache comparison, run `node "${CLAUDE_SKILL_DIR}/tool/bin/cost-cliff.js" -
 ## Check a saved fallback receipt
 
 Run `node "${CLAUDE_SKILL_DIR}/tool/bin/cost-cliff.js" --fallback plan.json receipt.json`. Ask for the independently saved allowed route and a complete normalized post-trigger attempt history. Use aliases for accounts. Report attempt numbers and mismatched fields, or an incomplete input error. A matching receipt describes the supplied attempts only. Never request API keys or initiate retries.
+
+## Compare reasoning effort
+
+Run `node "${CLAUDE_SKILL_DIR}/tool/bin/cost-cliff.js" --effort-pairs pairs.json` when asked which tasks benefited from more reasoning time. Ask for matched observations with baseline first in the routes array. Name gained and lost tasks, signed spend and rework changes. Report incremental cost only for a positive net gain and label synthetic examples.

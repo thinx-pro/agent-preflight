@@ -104,7 +104,7 @@
       "name": "cost-cliff",
       "source": "./plugins/cost-cliff",
       "description": "Replay coding costs and check whether post-quota requests used an allowed billing route",
-      "version": "0.1.4",
+      "version": "0.1.5",
       "category": "cost",
       "keywords": [
         "cost",

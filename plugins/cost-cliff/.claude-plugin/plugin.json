@@ -1,6 +1,6 @@
 {
   "name": "cost-cliff",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Replay coding costs and check whether post-quota requests used an allowed billing route",
   "author": {
     "name": "thinx-pro",

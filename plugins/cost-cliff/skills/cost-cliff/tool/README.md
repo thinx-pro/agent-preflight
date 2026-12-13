@@ -6,6 +6,15 @@ Estimate how a rate change affects the same workload, or replay coding sessions 
 
 In the bundled synthetic scenario, the same one million input tokens and 100,000 output tokens cost **$2.40 before and $3.10 after**. Cheaper cache reads save $0.10 while uncached input and output add $0.80.
 
+## Does extra reasoning time pay off?
+
+Run `node bin/cost-cliff.js --effort-pairs examples/effort-pairs.json` from this directory.
+The synthetic example spends an extra $1.00 across two tasks: export starts passing and resume starts failing.
+Supply the baseline first and the candidate second in `routes`. Use the same starting state, criterion and billing basis for each pair.
+The report gives each task's acceptance change, signed spend in USD cents and rework difference in minutes.
+Incremental cents per additional accepted task divides the total spend difference by the net gain in passes. A zero or negative gain yields null.
+Each input is one observation per task and setting. Repeated trials are needed to estimate variability.
+
 ## Why
 
 Claude Haiku 5.5 costs $0.10 / $0.50 per million tokens, but only for prompts up to 100,000 tokens. A longer prompt is billed **entirely** at $0.50 / $2.50, five times as much ([Anthropic pricing](https://platform.claude.com/docs/en/about-claude/pricing)). GPT-6 Luna and Sol do the same thing above 272K ([OpenAI pricing](https://developers.openai.com/api/docs/pricing)). Agent sessions resend their whole context every turn, so a long session spends most of its turns over 100K.

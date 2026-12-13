@@ -1,0 +1,44 @@
+{
+  "routes": [
+    "standard",
+    "extended"
+  ],
+  "tasks": [
+    {
+      "id": "export",
+      "criterion": "Quoted CSV fields round-trip",
+      "runs": [
+        {
+          "route": "extended",
+          "accepted": true,
+          "spendCents": 150,
+          "reworkMinutes": 3
+        },
+        {
+          "route": "standard",
+          "accepted": false,
+          "spendCents": 100,
+          "reworkMinutes": 5
+        }
+      ]
+    },
+    {
+      "id": "resume",
+      "criterion": "Resumed cursor matches saved position",
+      "runs": [
+        {
+          "route": "extended",
+          "accepted": false,
+          "spendCents": 150,
+          "reworkMinutes": 3
+        },
+        {
+          "route": "standard",
+          "accepted": true,
+          "spendCents": 100,
+          "reworkMinutes": 5
+        }
+      ]
+    }
+  ]
+}

@@ -515,6 +515,14 @@ for (const [name, code] of [['clean', 0], ['switch', 1]]) {
   });
 }
 
+for (const [file, expected] of [['effort-pairs', ['gained', 'lost']], ['paired-tasks', ['lost', 'both-passed']]]) {
+  check('cost-cliff effort comparison: ' + file, () => {
+    const bin = nodeBin('cost-cliff');
+    const result = run('node', [bin, '--effort-pairs', path.resolve(path.dirname(bin), '../examples', file + '.json')]);
+    return result.code === 0 && JSON.parse(result.out).tasks.map(t => t.outcome).join() === expected.join();
+  });
+}
+
 let failed = 0;
 for (const [name, fn] of checks) {
   let ok = false;

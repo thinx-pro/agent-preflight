@@ -36,3 +36,21 @@ export function summarizePairs(plan) {
   }
   return { taskCount: seen.size, routes: totals };
 }
+
+// In an effort comparison the caller orders routes as baseline, then candidate.
+export function compareEffort(plan) {
+  const { routes: [baseline, candidate] } = summarizePairs(plan);
+  const tasks = plan.tasks.map(({ id, criterion, runs }) => {
+    const before = runs.find(run => run.route === baseline.route);
+    const after = runs.find(run => run.route === candidate.route);
+    const outcome = before.accepted === after.accepted
+      ? (after.accepted ? 'both-passed' : 'both-failed')
+      : (after.accepted ? 'gained' : 'lost');
+    return { id, criterion, outcome, spendDeltaCents: after.spendCents - before.spendCents,
+      reworkDeltaMinutes: after.reworkMinutes - before.reworkMinutes };
+  });
+  const acceptedDelta = candidate.accepted - baseline.accepted;
+  const spendDeltaCents = candidate.spendCents - baseline.spendCents;
+  return { baseline: baseline.route, candidate: candidate.route, tasks, acceptedDelta, spendDeltaCents,
+    centsPerAdditionalAccepted: acceptedDelta > 0 ? spendDeltaCents / acceptedDelta : null };
+}

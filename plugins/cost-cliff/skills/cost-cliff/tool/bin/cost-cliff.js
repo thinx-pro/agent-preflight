@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { checkFallback } from '../src/fallback.js';
-import { summarizePairs } from '../src/paired-tasks.js';
+import { compareEffort, summarizePairs } from '../src/paired-tasks.js';
 import { compareRates } from '../src/rate-change.js';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -21,6 +21,7 @@ tables, including prompt-length tiers (the Haiku 5.5 100K line, the GPT-6
 Usage
   cost-cliff [paths...] [options]
   cost-cliff --fallback plan.json receipt.json   check post-quota or revocation billing routes
+  cost-cliff --effort-pairs file.json      show gained and lost tasks and incremental cost
   cost-cliff --paired-tasks file.json      compare accepted-task cost, rework and optional request cache usage
   cost-cliff --rate-change scenario.json   compare flat USD rates on fixed token counts
 
@@ -99,14 +100,16 @@ function main() {
     }
     return;
   }
-  const mode = args.includes('--paired-tasks') ? '--paired-tasks' : '--rate-change';
-  if (args.includes(mode)) {
+  const modes = new Map([['--paired-tasks', summarizePairs], ['--rate-change', compareRates],
+    ['--effort-pairs', compareEffort]]);
+  const mode = args.find(arg => modes.has(arg));
+  if (mode) {
     try {
       if (args.length !== 2 || args[0] !== mode || args[1].startsWith('-')) {
         throw new Error('usage: cost-cliff ' + mode + ' scenario.json');
       }
       const scenario = JSON.parse(fs.readFileSync(args[1], 'utf8'));
-      console.log(JSON.stringify(mode === '--paired-tasks' ? summarizePairs(scenario) : compareRates(scenario), null, 2));
+      console.log(JSON.stringify(modes.get(mode)(scenario), null, 2));
     } catch (error) {
       console.error('cost-cliff: ' + error.message);
       process.exitCode = 2;
