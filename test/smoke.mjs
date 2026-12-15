@@ -523,6 +523,15 @@ for (const [file, expected] of [['effort-pairs', ['gained', 'lost']], ['paired-t
   });
 }
 
+for (const [startMs, overlap] of [[4, 6], [10, 0]]) {
+  check('toolcall-smoke host overlap ' + overlap, () => {
+    const calls = [{id: 'a', startMs: 0, endMs: 10}, {id: 'b', startMs, endMs: 15}];
+    const result = run('node', [nodeBin('toolcall-smoke'), 'timeline',
+      write('host-timeline.json', JSON.stringify({calls}))]);
+    return result.code === 0 && JSON.parse(result.out).overlapMs === overlap;
+  });
+}
+
 let failed = 0;
 for (const [name, fn] of checks) {
   let ok = false;

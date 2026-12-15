@@ -33,3 +33,10 @@ Point it only at a local server or one the user names. Don't send it to a paid h
    - `NO_TOOLS`: the server ignored `tools` entirely (for llama.cpp, often a missing `--jinja`).
    - `BAD_JSON` / `BAD_ARGS`: the model's arguments don't parse or break the schema.
 3. The server-specific fix hints the tool prints, quoted as given.
+
+## Measure host concurrency offline
+
+When asked whether calls actually ran in parallel, use a saved host timeline:
+`node "${CLAUDE_SKILL_DIR}/tool/bin/toolcall-smoke.js" timeline <file>`.
+Report the span, busy time, overlap and peak concurrency. Ask for start and end
+timestamps from one host clock if the user only has model response messages.

@@ -5,7 +5,7 @@
 <!-- agent-preflight -->
 > **Also a Claude Code skill.** `toolcall-smoke` is part of [agent-preflight](https://github.com/thinx-pro/agent-preflight), a collection of checks for coding agents: `/plugin marketplace add thinx-pro/agent-preflight` then `/plugin install toolcall-smoke@agent-preflight`, and ask Claude in plain words.
 
-![node >=18](https://img.shields.io/badge/node-%3E%3D18-339933) ![zero dependencies](https://img.shields.io/badge/dependencies-0-blue) ![license MIT](https://img.shields.io/badge/license-MIT-green) ![version 0.1.1](https://img.shields.io/badge/version-0.1.1-lightgrey)
+![node >=18](https://img.shields.io/badge/node-%3E%3D18-339933) ![zero dependencies](https://img.shields.io/badge/dependencies-0-blue) ![license MIT](https://img.shields.io/badge/license-MIT-green) ![version 0.1.2](https://img.shields.io/badge/version-0.1.2-lightgrey)
 
 ![toolcall-smoke run against Qwen3-1.7B on llama.cpp](assets/demo.png)
 
@@ -18,6 +18,26 @@ A new open-weight model drops, you pull it into Ollama or llama.cpp, point your 
 This keeps coming up on r/ollama and r/LocalLLaMA ("how do I check that a new model really calls tools?"). Function-calling benchmarks such as BFCL score the **model**. They don't test what is left after **your runtime's chat template and tool-call parser** have handled the output. toolcall-smoke tests that whole path, the one your agent actually depends on.
 
 [Replay a saved response offline](README-replay.md) to grade a failure without contacting your server.
+
+## Did the host execute calls in parallel?
+
+From this tool directory, run the offline example with Node 18 or later:
+
+```sh
+node bin/toolcall-smoke.js timeline examples/timeline.json
+```
+
+The three synthetic executions span 175 ms. Tools occupy 145 ms, including
+60 ms with two tools active. The remaining 30 ms is a gap between executions.
+
+Supply a JSON object with a nonempty `calls` array. Give each execution
+(including retries) a unique string `id`, plus integer `startMs` and `endMs`
+on the same monotonic clock. Use actual host execution boundaries. Intervals
+include the start and exclude the end. Zero-length intervals add no busy time.
+`overlapMs` counts each millisecond with two or more active executions once.
+`peakConcurrent` counts the largest number active for a positive duration.
+A gap has no recorded cause. This summary cannot establish end-to-end speedup,
+model latency, call success, or the completeness of a capture.
 
 ## Quick start
 

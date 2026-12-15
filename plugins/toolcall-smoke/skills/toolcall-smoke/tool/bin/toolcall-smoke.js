@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { timeline } from '../src/timeline.js';
 import { replay } from "../src/replay.js";
 import { readFileSync, writeFileSync } from 'node:fs';
 import { CASES } from '../src/cases.js';
@@ -7,7 +8,7 @@ import { runCases, counts, verdict } from '../src/run.js';
 import { detectServer, normaliseBaseUrl } from '../src/server.js';
 import { header, line, summary, markdown, c } from '../src/report.js';
 
-const VERSION = '0.1.1';
+const VERSION = '0.1.2';
 
 const HELP = `toolcall-smoke ${VERSION}
 Does this local model actually produce structured tool calls through this server?
@@ -15,6 +16,7 @@ Does this local model actually produce structured tool calls through this server
 
 Usage
   node bin/toolcall-smoke.js [options]
+  node bin/toolcall-smoke.js timeline FILE      Measure overlapping host executions offline
   node bin/toolcall-smoke.js replay CASE FILE   Grade one saved non-streaming response offline
 
 Options
@@ -103,6 +105,12 @@ function parseArgs(argv) {
 }
 
 async function main() {
+  if (process.argv[2] === 'timeline') {
+    if (process.argv.length !== 4) throw new Error('Usage: timeline FILE');
+    const trace = JSON.parse(readFileSync(process.argv[3], 'utf8'));
+    console.log(JSON.stringify(timeline(trace), null, 2));
+    return;
+  }
   if (process.argv[2] === 'replay') {
     if (process.argv.length !== 5) throw new Error('Usage: replay CASE FILE');
     const text = readFileSync(process.argv[4], 'utf8');
