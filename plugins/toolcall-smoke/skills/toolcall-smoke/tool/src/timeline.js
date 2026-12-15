@@ -36,3 +36,39 @@ export function timeline(trace) {
   const spanMs = previous - times[0];
   return { executions: ids.size, spanMs, busyMs, idleMs: spanMs - busyMs, overlapMs, peakConcurrent };
 }
+
+// The plan is authored independently of the host trace.
+export function checkOrder(trace, plan) {
+  timeline(trace);
+  if (!Array.isArray(plan?.dependencies) || !plan.dependencies.length) {
+    throw new Error('Expected a nonempty dependencies array');
+  }
+  const calls = new Map(trace.calls.map(call => [call.id, call]));
+  const successors = new Map(trace.calls.map(call => [call.id, new Set()]));
+  const indegree = new Map(trace.calls.map(call => [call.id, 0]));
+  const violations = [];
+  for (const edge of plan.dependencies) {
+    const { before, after } = edge ?? {};
+    if (!calls.has(before) || !calls.has(after)) throw new Error('Dependency references a missing execution');
+    if (successors.get(before).has(after)) throw new Error('Duplicate dependency');
+    successors.get(before).add(after);
+    indegree.set(after, indegree.get(after) + 1);
+    const earlyMs = calls.get(before).endMs - calls.get(after).startMs;
+    if (earlyMs > 0) violations.push({ before, after, earlyMs });
+  }
+
+  // Even equal timestamps cannot satisfy a circular prerequisite.
+  const ready = [...calls.keys()].filter(id => indegree.get(id) === 0);
+  let visited = 0;
+  while (ready.length) {
+    const id = ready.pop();
+    visited++;
+    for (const next of successors.get(id)) {
+      const remaining = indegree.get(next) - 1;
+      indegree.set(next, remaining);
+      if (!remaining) ready.push(next);
+    }
+  }
+  if (visited !== calls.size) throw new Error('Dependency plan contains a cycle');
+  return { checked: plan.dependencies.length, violations };
+}

@@ -1,0 +1,7 @@
+{
+  "calls": [
+    { "id": "read-a", "startMs": 0, "endMs": 100 },
+    { "id": "read-b", "startMs": 40, "endMs": 120 },
+    { "id": "summarize", "startMs": 110, "endMs": 175 }
+  ]
+}

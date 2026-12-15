@@ -5,7 +5,7 @@
 <!-- agent-preflight -->
 > **Also a Claude Code skill.** `toolcall-smoke` is part of [agent-preflight](https://github.com/thinx-pro/agent-preflight), a collection of checks for coding agents: `/plugin marketplace add thinx-pro/agent-preflight` then `/plugin install toolcall-smoke@agent-preflight`, and ask Claude in plain words.
 
-![node >=18](https://img.shields.io/badge/node-%3E%3D18-339933) ![zero dependencies](https://img.shields.io/badge/dependencies-0-blue) ![license MIT](https://img.shields.io/badge/license-MIT-green) ![version 0.1.2](https://img.shields.io/badge/version-0.1.2-lightgrey)
+![node >=18](https://img.shields.io/badge/node-%3E%3D18-339933) ![zero dependencies](https://img.shields.io/badge/dependencies-0-blue) ![license MIT](https://img.shields.io/badge/license-MIT-green) ![version 0.1.3](https://img.shields.io/badge/version-0.1.3-lightgrey)
 
 ![toolcall-smoke run against Qwen3-1.7B on llama.cpp](assets/demo.png)
 
@@ -38,6 +38,24 @@ include the start and exclude the end. Zero-length intervals add no busy time.
 `peakConcurrent` counts the largest number active for a positive duration.
 A gap has no recorded cause. This summary cannot establish end-to-end speedup,
 model latency, call success, or the completeness of a capture.
+
+## Did a dependent call start too early?
+
+Write a separate plan listing each required predecessor and successor by execution ID.
+Run both synthetic examples from this tool directory:
+
+```sh
+node bin/toolcall-smoke.js order examples/order.json examples/early-summary.json
+node bin/toolcall-smoke.js order examples/order.json examples/timeline.json
+```
+
+The first trace starts `summarize` 10 ms before `read-b` ends (exit 1).
+The second satisfies both dependencies (exit 0), even though the two reads overlap.
+Each listed predecessor must end at or before its successor starts. Unlisted pairs
+are unconstrained. Use one host clock and distinct IDs for individual attempts.
+Missing IDs, duplicate edges, cycles and invalid inputs exit 2. A passing result
+only establishes the declared timing relations at the recorded precision.
+Verify call success and artifact correctness separately.
 
 ## Quick start
 

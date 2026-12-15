@@ -40,3 +40,9 @@ When asked whether calls actually ran in parallel, use a saved host timeline:
 `node "${CLAUDE_SKILL_DIR}/tool/bin/toolcall-smoke.js" timeline <file>`.
 Report the span, busy time, overlap and peak concurrency. Ask for start and end
 timestamps from one host clock if the user only has model response messages.
+
+When checking prerequisite order, ask for an independently specified dependency
+plan and a saved trace on one host clock. Run
+`node "${CLAUDE_SKILL_DIR}/tool/bin/toolcall-smoke.js" order PLAN TRACE`.
+Report the predecessor, successor and milliseconds early for each violation.
+Exit 2 means the inputs could not be evaluated. Timing alone cannot verify success.

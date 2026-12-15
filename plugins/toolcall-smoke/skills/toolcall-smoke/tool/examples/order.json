@@ -1,0 +1,6 @@
+{
+  "dependencies": [
+    { "before": "read-a", "after": "summarize" },
+    { "before": "read-b", "after": "summarize" }
+  ]
+}

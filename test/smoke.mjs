@@ -532,6 +532,17 @@ for (const [startMs, overlap] of [[4, 6], [10, 0]]) {
   });
 }
 
+for (const [fixture, code] of [['early-summary', 1], ['timeline', 0]]) {
+  check('toolcall-smoke prerequisite order ' + fixture, () => {
+    const bin = nodeBin('toolcall-smoke');
+    const examples = path.resolve(path.dirname(bin), '../examples');
+    const result = run('node', [bin, 'order', path.join(examples, 'order.json'), path.join(examples, fixture + '.json')]);
+    const report = JSON.parse(result.out);
+    return result.code === code && report.checked === 2 && report.violations.length === code &&
+      (!code || report.violations[0].earlyMs === 10);
+  });
+}
+
 let failed = 0;
 for (const [name, fn] of checks) {
   let ok = false;

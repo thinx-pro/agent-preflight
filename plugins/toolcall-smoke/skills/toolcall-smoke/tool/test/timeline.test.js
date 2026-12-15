@@ -24,3 +24,27 @@ test('incomplete or ambiguous captures fail', () => {
     assert.throws(() => measure([range]));
   }
 });
+
+import { checkOrder } from '../src/timeline.js';
+const trace = { calls: [
+  { id: 'b', startMs: 5, endMs: 10 },
+  { id: 'a', startMs: 0, endMs: 5 },
+  { id: 'c', startMs: 4, endMs: 4 },
+] };
+const edge = (before, after) => ({ before, after });
+const check = (...edges) => checkOrder(trace, { dependencies: edges });
+test('allows a touching boundary and unconstrained calls', () => {
+  assert.deepEqual(check(edge('a', 'b')), { checked: 1, violations: [] });
+});
+test('reports every unmet prerequisite, including an entirely reversed pair', () => {
+  assert.deepEqual(check(edge('a', 'c'), edge('b', 'c')).violations, [
+    { before: 'a', after: 'c', earlyMs: 1 }, { before: 'b', after: 'c', earlyMs: 6 },
+  ]);
+});
+test('rejects incomplete, ambiguous and impossible plans', () => {
+  for (const edges of [[], [null], [edge('a','unknown')], [edge('a','a')],
+    [edge('a','b'),edge('a','b')], [edge('a','b'),edge('b','c'),edge('c','a')]]) {
+    assert.throws(() => check(...edges));
+  }
+  assert.throws(() => checkOrder({ calls: [] }, {dependencies: [edge('a','b')]}));
+});
