@@ -12,7 +12,7 @@
     {
       "name": "all",
       "source": "./",
-      "description": "All 27 skills below in one install",
+      "description": "All 28 skills below in one install",
       "version": "0.2.10",
       "category": "bundle"
     },
@@ -341,6 +341,18 @@
       ],
       "source": "./plugins/context-count",
       "category": "models"
+    },
+    {
+      "name": "score-scope",
+      "source": "./plugins/score-scope",
+      "description": "Compare paired benchmark scores under matching recorded network and reference conditions",
+      "version": "0.1.0",
+      "category": "verify",
+      "keywords": [
+        "benchmarks",
+        "evaluation",
+        "offline"
+      ]
     }
   ]
 }

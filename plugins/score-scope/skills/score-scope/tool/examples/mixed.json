@@ -1,0 +1,5 @@
+[
+  {"id":"format","baseline":{"score":0.5,"network":"offline","reference":"clear"},"candidate":{"score":0.75,"network":"offline","reference":"clear"}},
+  {"id":"repair","baseline":{"score":0.25,"network":"offline","reference":"clear"},"candidate":{"score":1,"network":"unrestricted","reference":"seen"}},
+  {"id":"review","baseline":{"score":1,"network":"offline"},"candidate":null}
+]

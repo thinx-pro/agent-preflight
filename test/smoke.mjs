@@ -31,6 +31,17 @@ function write(rel, text) {
 const checks = [];
 function check(name, fn) { checks.push([name, fn]); }
 
+for (const [fixture, expectedExit, excluded] of [['mixed', 1, 2], ['clean', 0, 0]]) {
+  check('score-scope paired means: ' + fixture, () => {
+    const bin = nodeBin('score-scope');
+    const input = path.resolve(path.dirname(bin), '../examples', fixture + '.json');
+    const result = run('node', [bin, input]);
+    if (result.code !== expectedExit) return false;
+    const report = JSON.parse(result.out);
+    return report.denominator === 1 && report.means.candidate === 0.75 && report.excluded.length === excluded;
+  });
+}
+
 check('trace-scrub finds a planted token and never prints it', () => {
   const home = path.join(tmp, 'home-ts');
   fs.mkdirSync(path.join(home, '.claude/projects/demo'), { recursive: true });

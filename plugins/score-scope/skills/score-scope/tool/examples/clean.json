@@ -1,0 +1,15 @@
+[
+  {
+    "id": "format",
+    "baseline": {
+      "score": 0.5,
+      "network": "offline",
+      "reference": "clear"
+    },
+    "candidate": {
+      "score": 0.75,
+      "network": "offline",
+      "reference": "clear"
+    }
+  }
+]

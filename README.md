@@ -1,10 +1,10 @@
 # agent-preflight
 
-**27 skills that check the things your coding agent won't check for itself:** API keys sitting in its session logs, what it could delete from this shell, which hosts it may reach, what a plugin can do before you install it, what your sessions really cost, tests that pass without your fix, processes it left running overnight.
+**28 skills that check the things your coding agent won't check for itself:** API keys sitting in its session logs, what it could delete from this shell, which hosts it may reach, what a plugin can do before you install it, what your sessions really cost, tests that pass without your fix, processes it left running overnight.
 
 Install once in Claude Code, then just ask: *"did my agent log any of my API keys?"*
 
-![skills 27](https://img.shields.io/badge/skills-27-3f8f5a) ![offline](https://img.shields.io/badge/runs-offline-3f8f5a) ![zero dependencies](https://img.shields.io/badge/dependencies-0-3f8f5a) ![license MIT](https://img.shields.io/badge/license-MIT-blue)
+![skills 28](https://img.shields.io/badge/skills-28-3f8f5a) ![offline](https://img.shields.io/badge/runs-offline-3f8f5a) ![zero dependencies](https://img.shields.io/badge/dependencies-0-3f8f5a) ![license MIT](https://img.shields.io/badge/license-MIT-blue)
 
 ![trace-scrub finding leaked keys in agent session logs](assets/trace-scrub.png)
 
@@ -25,7 +25,7 @@ Then install **just the skills you want**, one plugin per skill (names in the ta
 /plugin install cost-cliff@agent-preflight
 ```
 
-or **all 27 at once**:
+or **all 28 at once**:
 
 ```
 /plugin install all@agent-preflight
@@ -71,6 +71,7 @@ From a terminal: `claude plugin marketplace add thinx-pro/agent-preflight`, then
 | **Research & evaluation** | | |
 | "Extract relevant passages from a long Markdown file or log while retaining source lines and a strict character budget." | `cite-cut` | Give an agent bounded, line-numbered source excerpts instead of an entire file. |
 | "Find which archived GitHub releases belong to a date window in a chosen timezone, excluding prereleases by default." | `release-window` | Recover a dated release digest from archived GitHub JSON, without inventing historical trends. |
+| "Which benchmark cases count after reference-answer review?" | `score-scope` | [Compare both means on the same eligible cases](plugins/score-scope/skills/score-scope/tool) and list every exclusion. |
 | "Compare two JSONL evaluation result files by case ID; show regressions, missing cases and matched-only means." | `eval-pairs` | See which evaluation cases regressed, even when the average score stayed the same. |
 
 ## How it works

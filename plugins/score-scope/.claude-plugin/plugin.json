@@ -1,0 +1,17 @@
+{
+  "name": "score-scope",
+  "version": "0.1.0",
+  "description": "Compare paired benchmark scores under matching recorded network and reference conditions",
+  "author": {
+    "name": "thinx-pro",
+    "url": "https://github.com/thinx-pro"
+  },
+  "homepage": "https://github.com/thinx-pro/agent-preflight/tree/main/plugins/score-scope",
+  "repository": "https://github.com/thinx-pro/agent-preflight",
+  "license": "MIT",
+  "keywords": [
+    "benchmarks",
+    "evaluation",
+    "offline"
+  ]
+}
