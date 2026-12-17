@@ -31,6 +31,17 @@ function write(rel, text) {
 const checks = [];
 function check(name, fn) { checks.push([name, fn]); }
 
+for (const [required, expectedExit] of [['notes', 0], ['calendar', 1]]) {
+  check('market-compare target requirement: ' + required, () => {
+    const bin = nodeBin('market-compare');
+    const example = file => path.resolve(path.dirname(bin), '../examples', file);
+    const result = run('node', [bin, example('default.json'), example('api.json'), required]);
+    const report = JSON.parse(result.out);
+    return result.code === expectedExit && report.missingRequired.length === expectedExit &&
+      report.shared.join() === 'notes' && report.baselineOnly.join() === 'calendar';
+  });
+}
+
 for (const [fixture, expectedExit, excluded] of [['mixed', 1, 2], ['clean', 0, 0]]) {
   check('score-scope paired means: ' + fixture, () => {
     const bin = nodeBin('score-scope');

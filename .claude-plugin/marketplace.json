@@ -12,7 +12,7 @@
     {
       "name": "all",
       "source": "./",
-      "description": "All 28 skills below in one install",
+      "description": "All 29 skills below in one install",
       "version": "0.2.10",
       "category": "bundle"
     },
@@ -352,6 +352,18 @@
         "benchmarks",
         "evaluation",
         "offline"
+      ]
+    },
+    {
+      "name": "market-compare",
+      "source": "./plugins/market-compare",
+      "description": "Compare plugin listings across two saved marketplace manifests",
+      "version": "0.1.0",
+      "category": "productivity",
+      "keywords": [
+        "plugins",
+        "marketplace",
+        "migration"
       ]
     }
   ]

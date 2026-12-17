@@ -1,0 +1,10 @@
+{
+  "name": "market-compare",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Compare plugin names in two saved marketplace manifests",
+  "license": "MIT",
+  "scripts": { "test": "node --test" },
+  "engines": { "node": ">=18" }
+}
