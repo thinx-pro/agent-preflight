@@ -198,3 +198,41 @@ test('pending accepts an empty workspace and rejects a missing policy', t => {
   writeFileSync(policy, '[]');
   assert.deepEqual(JSON.parse(run().stdout), { changed: 0, outOfScope: 0, changes: [] });
 });
+
+function coverage(f, literal, ...extra) {
+  return spawnSync(process.execPath, [cli, 'coverage', '--repo', join(f.dir, 'src'),
+    '--base', f.base, '--literal=' + literal, ...extra], { encoding: 'utf8' });
+}
+
+test('coverage compares the pinned commit to the whole checkout including pending files', t => {
+  const f = fixture(t);
+  f.put('tracked.js', 'before');
+  f.commit();
+  f.put('src/start.js', 'gone');
+  f.put('spaced\nname.js', 'before');
+  f.put('staged.js', 'before');
+  f.git('add', 'staged.js');
+  f.put('.gitignore', 'ignored.js');
+  f.put('ignored.js', 'before');
+  const result = coverage(f, 'before');
+  assert.equal(result.status, 1, result.stderr);
+  assert.deepEqual(JSON.parse(result.stdout), { base: f.base, indexedFiles: 1, currentFiles: 3,
+    added: ['spaced\nname.js', 'staged.js', 'tracked.js'], removed: ['src/start.js'] });
+});
+
+test('coverage uses literal file membership even for zero matches', t => {
+  const f = fixture(t);
+  for (const [literal, count] of [['before', 1], ['be.*', 0], ['-x', 0]]) {
+    const result = coverage(f, literal);
+    assert.equal(result.status, 0, result.stderr);
+    assert.deepEqual(JSON.parse(result.stdout), { base: f.base, indexedFiles: count,
+      currentFiles: count, added: [], removed: [] });
+  }
+});
+
+test('coverage rejects a missing base and multiline or empty queries', t => {
+  const f = fixture(t);
+  for (const args of [[''], ['one\ntwo'], ['one', '--base', 'missing']]) {
+    assert.equal(coverage(f, ...args).status, 2);
+  }
+});

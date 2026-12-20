@@ -7,6 +7,7 @@ import { parseArgs, TextDecoder } from 'node:util';
 const help = `Usage: commit-scope --base <start-commit> --allow <policy.json>
                     [--head <end-commit>] [--repo <dir>] [--json]
 
+       commit-scope coverage --base <indexed-commit> --literal <text> [--repo <dir>]
        commit-scope pending --allow <policy.json> [--repo <dir>] [--json]
        commit-scope worktree [--repo <dir>] [--expect <wt1 fingerprint>]
 
@@ -148,6 +149,38 @@ function pending(args) {
   return outOfScope ? 1 : 0;
 }
 
+function coverage(args) {
+  const { values } = parseArgs({ args, options: {
+    repo: { type: 'string', default: '.' }, base: { type: 'string' }, literal: { type: 'string' },
+    help: { type: 'boolean', short: 'h' },
+  } });
+  if (values.help) { console.log(help); return 0; }
+  if (!values.base || !values.literal || /[\r\n]/.test(values.literal)) {
+    throw new Error('Supply the indexed --base and a nonempty single-line --literal');
+  }
+  const repo = decode(git(values.repo, ['rev-parse', '--show-toplevel']).stdout).slice(0, -1);
+  const base = resolveCommit(repo, values.base);
+  function files(atCommit) {
+    const scope = atCommit ? [] : ['--untracked', '--exclude-standard'];
+    const result = git(repo, ['-c', 'submodule.recurse=false', 'grep', '--no-color', '--no-textconv',
+      '-I', '-F', '-l', '-z', ...scope, '-e', values.literal, ...(atCommit ? [base] : []), '--'], [0, 1]);
+    if (result.stderr.length) throw new Error(decode(result.stderr).trim());
+    const names = decode(result.stdout).split('\0');
+    if (names.pop() !== '') throw new Error('Incomplete Git grep output');
+    return new Set(names.map(name => {
+      if (!atCommit) return name;
+      if (!name.startsWith(base + ':')) throw new Error('Unexpected tree path');
+      return name.slice(base.length + 1);
+    }));
+  }
+  const indexed = files(true);
+  const current = files(false);
+  const added = [...current].filter(path => !indexed.has(path));
+  const removed = [...indexed].filter(path => !current.has(path));
+  console.log(JSON.stringify({ base, indexedFiles: indexed.size, currentFiles: current.size, added, removed }));
+  return added.length || removed.length ? 1 : 0;
+}
+
 function main() {
   const { values } = parseArgs({ options: {
     base: { type: 'string' }, head: { type: 'string', default: 'HEAD' },
@@ -182,7 +215,7 @@ function main() {
 }
 
 try {
-  const command = new Map([['worktree', worktree], ['pending', pending]]).get(process.argv[2]);
+  const command = new Map([['coverage', coverage], ['worktree', worktree], ['pending', pending]]).get(process.argv[2]);
   process.exitCode = command ? command(process.argv.slice(3)) : main();
 } catch (error) {
   console.error(`commit-scope: ${error.message}`);

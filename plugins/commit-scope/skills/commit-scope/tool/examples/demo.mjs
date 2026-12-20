@@ -34,6 +34,12 @@ function demo() {
     return check.status ?? 2;
   }
   repo = delivery;
+  if (process.argv.includes('--coverage')) {
+    if (!control) writeFileSync(join(repo, 'src', 'preview.js'), 'import { title } from "./page.js";\n');
+    const bin = fileURLToPath(new URL('../bin/commit-scope.js', here));
+    return spawnSync(process.execPath, [bin, 'coverage', '--base', base, '--literal', 'title'],
+      { cwd: repo, stdio: 'inherit' }).status ?? 2;
+  }
   writeFileSync(join(repo, 'src', 'page.js'), 'export const title = "After";\n');
   if (!control) {
     mkdirSync(join(repo, 'docs'));

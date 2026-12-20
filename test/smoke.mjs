@@ -306,6 +306,17 @@ for (const [args, code, expected] of [
   });
 }
 
+for (const control of [false, true]) {
+  check('commit-scope coverage with ' + (control ? 'unchanged files' : 'a new import'), () => {
+    const tool = path.dirname(path.dirname(nodeBin('commit-scope')));
+    const r = run('node', [path.join(tool, 'examples/demo.mjs'), '--coverage', ...(control ? ['--control'] : [])]);
+    const result = JSON.parse(r.out);
+    return r.code === (control ? 0 : 1) && result.indexedFiles === 1 &&
+      result.currentFiles === (control ? 1 : 2) && result.removed.length === 0 &&
+      JSON.stringify(result.added) === JSON.stringify(control ? [] : ['src/preview.js']);
+  });
+}
+
 for (const [budget, code, shortfall] of [[1023, 1, 1], [1024, 0, 0]]) {
   check('shard-budget with ' + budget + ' bytes', () => {
     const bin = nodeBin('shard-budget');

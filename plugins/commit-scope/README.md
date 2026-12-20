@@ -6,4 +6,6 @@ Review a coding agent's committed delivery against the agreed paths, even when i
 /plugin install commit-scope --marketplace thinx-pro/agent-preflight
 ```
 
+Before a refactor, compare matching files at the indexed commit with the current checkout using `coverage`.
+
 See the [tool README](skills/commit-scope/tool/README.md) for the linked worktree demo, policy format, and exit codes.

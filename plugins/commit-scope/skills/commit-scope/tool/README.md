@@ -33,6 +33,18 @@ node bin/commit-scope.js --repo ../task-checkout --base "$task_start" --allow ex
 
 Use `--head <commit>` to pin a reviewed delivery; otherwise the tool resolves HEAD at invocation. The policy path is relative to where you invoke the tool. Policy entries are case-sensitive, repository-relative literal paths. A trailing slash matches descendants of that directory. For example, `src/` covers `src/app.js`, but not `src-backup/app.js` or a file literally named `src`. An empty array permits no changed paths.
 
+## Check a commit-based code search before a refactor
+
+Supply the commit recorded by your indexer and a literal from the proposed edit.
+
+```sh
+node bin/commit-scope.js coverage --repo ../task-checkout --base "$indexed_commit" --literal 'renderPage('
+```
+
+For text beginning with a dash, use `--literal=-text`. The JSON lists matching files gained or lost since that commit, including non-ignored untracked files. Try `node examples/demo.mjs --coverage`: a new import adds `src/preview.js` (exit 1). Add `--control` for equal sets (exit 0). Missing inputs or Git errors exit 2. Both counts can be zero. Review the listed files before applying the edit.
+
+The command uses case-sensitive fixed-string Git searches over text files. Comments and strings can match. Another occurrence in an already matching file leaves its membership unchanged. Use a stable full checkout with standard Git tracking, outside sparse checkouts or submodules. This compares file membership only. It does not query a graph, resolve symbols or validate a patch.
+
 ## Review pending files before continuing a restored conversation
 
 Run `node bin/commit-scope.js pending --repo ../task-checkout --allow examples/scope.json --json`.

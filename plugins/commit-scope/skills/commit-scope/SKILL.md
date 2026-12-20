@@ -1,6 +1,6 @@
 ---
 name: commit-scope
-description: Review pending files when resuming a conversation. Check which Git worktree a coding agent resumed in or whether a coding agent changed files outside the plan after it committed. Use for "did the agent stay in scope?", "review the worktree delivery", or "why is git status clean even though unrelated files changed?"
+description: Find files a commit-based code search could miss before a refactor. Review pending files when resuming a conversation. Check which Git worktree a coding agent resumed in or whether a coding agent changed files outside the plan after it committed. Use for "did the agent stay in scope?", "review the worktree delivery", or "why is git status clean even though unrelated files changed?"
 ---
 
 Use this for the net committed delivery. Before dispatching an executor, capture its starting commit with `git rev-parse HEAD` in the assigned worktree and record it outside the executor's control. Agree with the user on an allowlist of exact repo-relative files and directory prefixes ending in `/`. Keep the JSON policy outside the executor's control. Do not infer approval for broader paths from the diff. An empty array permits no changed files.
@@ -22,3 +22,10 @@ Keep its wt1 fingerprint with the caller. Before the next operation, run
 from the executor's actual current directory. Report match, mismatch or unavailable
 using exits 0, 1 or 2. If it fails, pause and ask which checkout to use before
 switching or writing. A match identifies the checkout at observation time.
+
+Before a refactor that uses a commit-based index, obtain its recorded commit and a
+single-line literal from the user or task. Run
+`node "${CLAUDE_SKILL_DIR}/tool/bin/commit-scope.js" coverage --repo "$worktree" --base "$indexed_commit" --literal="$literal"`.
+Report the two file counts and added or removed matching paths. Exit 1 means file membership changed.
+Exit 2 means verification failed. Equal counts alone do not establish equal sets.
+Report a zero-match result explicitly. The tool checks text membership, so inspect actual references before editing.
