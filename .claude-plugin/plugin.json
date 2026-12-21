@@ -1,7 +1,7 @@
 {
   "name": "all",
   "version": "0.2.11",
-  "description": "All 29 agent-preflight skills in one install",
+  "description": "All 30 agent-preflight skills in one install",
   "author": {
     "name": "thinx-pro",
     "url": "https://github.com/thinx-pro"
@@ -45,6 +45,7 @@
     "./plugins/prompt-fill/skills",
     "./plugins/context-count/skills",
     "./plugins/score-scope/skills",
-    "./plugins/market-compare/skills"
+    "./plugins/market-compare/skills",
+    "./plugins/page-drill/skills"
   ]
 }

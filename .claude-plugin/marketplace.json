@@ -12,7 +12,7 @@
     {
       "name": "all",
       "source": "./",
-      "description": "All 29 skills below in one install",
+      "description": "All 30 skills below in one install",
       "version": "0.2.11",
       "category": "bundle"
     },
@@ -364,6 +364,18 @@
         "plugins",
         "marketplace",
         "migration"
+      ]
+    },
+    {
+      "name": "page-drill",
+      "source": "./plugins/page-drill",
+      "description": "Test whether a pagination client retains every ID after a transient HTTP error",
+      "version": "0.1.0",
+      "category": "verify",
+      "keywords": [
+        "pagination",
+        "http",
+        "testing"
       ]
     }
   ]

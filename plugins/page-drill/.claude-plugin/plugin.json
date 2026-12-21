@@ -1,0 +1,17 @@
+{
+  "name": "page-drill",
+  "version": "0.1.0",
+  "description": "Test whether a pagination client retains every ID after a transient HTTP error",
+  "author": {
+    "name": "thinx-pro",
+    "url": "https://github.com/thinx-pro"
+  },
+  "homepage": "https://github.com/thinx-pro/agent-preflight/tree/main/plugins/page-drill",
+  "repository": "https://github.com/thinx-pro/agent-preflight",
+  "license": "MIT",
+  "keywords": [
+    "pagination",
+    "http",
+    "testing"
+  ]
+}

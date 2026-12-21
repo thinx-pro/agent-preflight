@@ -1,0 +1,10 @@
+{
+  "name": "page-drill",
+  "version": "0.1.0",
+  "description": "Exercise a pagination client against a repeatable single-page failure",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": {"test": "node --test"},
+  "engines": {"node": ">=18"}
+}

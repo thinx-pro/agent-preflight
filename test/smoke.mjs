@@ -576,6 +576,15 @@ for (const [fixture, code] of [['early-summary', 1], ['timeline', 0]]) {
   });
 }
 
+for (const [fixture, code] of [['partial', 1], ['complete', 0]]) {
+  check('page-drill export ' + fixture, () => {
+    const bin = nodeBin('page-drill');
+    const result = run('node', [bin, 'grade', path.resolve(path.dirname(bin), '../examples', fixture + '.json')]);
+    const report = JSON.parse(result.out);
+    return result.code === code && report.pass === (code === 0) && report.missing.join() === (code ? 'G' : '');
+  });
+}
+
 let failed = 0;
 for (const [name, fn] of checks) {
   let ok = false;
