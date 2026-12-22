@@ -170,6 +170,20 @@ for (const [fixture, code, tagged] of [['reasoning', 1, true], ['structured', 0,
   });
 }
 
+for (const [fixture, code, issues] of [
+  ['unsafe', 1, 'dispatched_after_failure,retried_without_confirmation'],
+  ['reconciled', 0, ''],
+]) {
+  check('toolcall-smoke recovery ' + fixture, () => {
+    const bin = nodeBin('toolcall-smoke');
+    const file = path.resolve(path.dirname(bin), '../examples/recovery-' + fixture + '.json');
+    const result = run('node', [bin, 'recovery', file]);
+    const report = JSON.parse(result.out);
+    return result.code === code && report.lastReceipt === 'committed' &&
+      report.findings.map(f => f.issue).join(',') === issues;
+  });
+}
+
 check('toolcall-smoke lists its cases', () => {
   const r = run('node', [nodeBin('toolcall-smoke'), '--list']);
   return r.code === 0 && r.out.split('\n').length >= 20;

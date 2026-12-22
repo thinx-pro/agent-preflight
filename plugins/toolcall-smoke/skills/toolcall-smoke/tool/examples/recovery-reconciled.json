@@ -1,0 +1,14 @@
+{
+  "attempts": [
+    {
+      "outcome": "schema_failed",
+      "clientDispatches": 0,
+      "receipt": "absent"
+    },
+    {
+      "outcome": "valid",
+      "clientDispatches": 1,
+      "receipt": "committed"
+    }
+  ]
+}

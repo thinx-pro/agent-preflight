@@ -1,6 +1,6 @@
 ---
 name: toolcall-smoke
-description: Run a 20-case smoke test of structured tool calling against a local model behind any OpenAI-compatible server (Ollama, llama.cpp, LM Studio, vLLM, MLX), and diagnose failures such as tool calls leaking into the text, bad JSON arguments or ignored tool_choice. Use before wiring a local model into an agent, after changing a model, chat template or server version, or when an agent on a local model "doesn't call tools".
+description: Run a 20-case smoke test of structured tool calling against a local model behind any OpenAI-compatible server (Ollama, llama.cpp, LM Studio, vLLM, MLX), and diagnose failures such as tool calls leaking into the text, bad JSON arguments or ignored tool_choice. Use to check failed write dispatches and unconfirmed retries in a saved host trace. Use before wiring a local model into an agent, after changing a model, chat template or server version, or when an agent on a local model "doesn't call tools".
 ---
 
 # toolcall-smoke
@@ -46,3 +46,12 @@ plan and a saved trace on one host clock. Run
 `node "${CLAUDE_SKILL_DIR}/tool/bin/toolcall-smoke.js" order PLAN TRACE`.
 Report the predecessor, successor and milliseconds early for each violation.
 Exit 2 means the inputs could not be evaluated. Timing alone cannot verify success.
+
+## Check a failed write and its retries
+
+For a normalized trace of one logical write, run
+`node "${CLAUDE_SKILL_DIR}/tool/bin/toolcall-smoke.js" recovery FILE`.
+Use the receipt known before each retry. Report findings by attempt and the final
+receipt separately. Ask for target-side evidence if the receipt is unknown.
+This command only reads the supplied file. A replay result does not authorize
+reissuing a write.

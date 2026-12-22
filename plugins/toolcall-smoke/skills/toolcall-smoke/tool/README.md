@@ -5,7 +5,7 @@
 <!-- agent-preflight -->
 > **Also a Claude Code skill.** `toolcall-smoke` is part of [agent-preflight](https://github.com/thinx-pro/agent-preflight), a collection of checks for coding agents: `/plugin marketplace add thinx-pro/agent-preflight` then `/plugin install toolcall-smoke@agent-preflight`, and ask Claude in plain words.
 
-![node >=18](https://img.shields.io/badge/node-%3E%3D18-339933) ![zero dependencies](https://img.shields.io/badge/dependencies-0-blue) ![license MIT](https://img.shields.io/badge/license-MIT-green) ![version 0.1.3](https://img.shields.io/badge/version-0.1.3-lightgrey)
+![node >=18](https://img.shields.io/badge/node-%3E%3D18-339933) ![zero dependencies](https://img.shields.io/badge/dependencies-0-blue) ![license MIT](https://img.shields.io/badge/license-MIT-green) ![version 0.1.4](https://img.shields.io/badge/version-0.1.4-lightgrey)
 
 ![toolcall-smoke run against Qwen3-1.7B on llama.cpp](assets/demo.png)
 
@@ -18,6 +18,33 @@ A new open-weight model drops, you pull it into Ollama or llama.cpp, point your 
 This keeps coming up on r/ollama and r/LocalLLaMA ("how do I check that a new model really calls tools?"). Function-calling benchmarks such as BFCL score the **model**. They don't test what is left after **your runtime's chat template and tool-call parser** have handled the output. toolcall-smoke tests that whole path, the one your agent actually depends on.
 
 [Replay a saved response offline](README-replay.md) to grade a failure without contacting your server.
+
+## Was a failed write retried safely?
+
+From this tool directory, replay two synthetic traces of the same invoice write:
+
+```sh
+node bin/toolcall-smoke.js recovery examples/recovery-unsafe.json
+node bin/toolcall-smoke.js recovery examples/recovery-reconciled.json
+```
+
+The first finds `dispatched_after_failure` on attempt 1 and
+`retried_without_confirmation` on attempt 2. The second records zero dispatches
+from the failed response and confirms the write was absent before retrying.
+
+Supply ordered `attempts` for one non-idempotent logical write. Normalize the
+terminal response to `valid` (complete and validated), `truncated`, `refused`,
+`schema_failed` or `interrupted`. Count client write dispatches made from that
+response. Record the target-side write status known **before the next attempt**
+(or at capture end): `committed`, `absent` (confirmed by the target), or
+`unknown`. A missing acknowledgement belongs in `unknown`. Include server-side
+effects when determining that receipt.
+
+Exit 1 flags a client dispatch from a failed response or a retry after a committed
+or unresolved write. Exit 0 means neither pattern appears. Read `lastReceipt`
+separately to see whether the final write was confirmed. Exit 2 indicates invalid
+input. The checker reads a normalized trace offline. Capture completeness,
+receipt provenance and retry authorization require independent evidence.
 
 ## Did the host execute calls in parallel?
 

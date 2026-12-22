@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { checkRecovery } from '../src/recovery.js';
 import { timeline, checkOrder } from '../src/timeline.js';
 import { replay } from "../src/replay.js";
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -8,7 +9,7 @@ import { runCases, counts, verdict } from '../src/run.js';
 import { detectServer, normaliseBaseUrl } from '../src/server.js';
 import { header, line, summary, markdown, c } from '../src/report.js';
 
-const VERSION = '0.1.3';
+const VERSION = '0.1.4';
 
 const HELP = `toolcall-smoke ${VERSION}
 Does this local model actually produce structured tool calls through this server?
@@ -16,6 +17,7 @@ Does this local model actually produce structured tool calls through this server
 
 Usage
   node bin/toolcall-smoke.js [options]
+  node bin/toolcall-smoke.js recovery FILE      Check recorded dispatches and retries for one write
   node bin/toolcall-smoke.js order PLAN TRACE   Check recorded starts against required predecessor ends
   node bin/toolcall-smoke.js timeline FILE      Measure overlapping host executions offline
   node bin/toolcall-smoke.js replay CASE FILE   Grade one saved non-streaming response offline
@@ -106,6 +108,16 @@ function parseArgs(argv) {
 }
 
 async function main() {
+  if (process.argv[2] === 'recovery') {
+    if (process.argv.length !== 4) throw new Error('Usage: recovery FILE');
+    const input = readFileSync(process.argv[3], 'utf8');
+    let trace;
+    try { trace = JSON.parse(input); } catch { throw new Error('Invalid recovery JSON'); }
+    const report = checkRecovery(trace);
+    console.log(JSON.stringify(report, null, 2));
+    process.exitCode = report.findings.length ? 1 : 0;
+    return;
+  }
   if (process.argv[2] === 'order') {
     if (process.argv.length !== 5) throw new Error('Usage: order PLAN TRACE');
     const plan = JSON.parse(readFileSync(process.argv[3], 'utf8'));
