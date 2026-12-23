@@ -1,0 +1,16 @@
+{
+  "k": 1,
+  "cases": [
+    {
+      "query": "Which command grades a saved page-drill export?",
+      "original": [
+        "plugins/page-drill/skills/page-drill/tool/README.md"
+      ],
+      "ranking": [
+        "plugins/page-drill/skills/page-drill/SKILL.md",
+        "plugins/page-drill/skills/page-drill/tool/README.md"
+      ],
+      "reviews": []
+    }
+  ]
+}

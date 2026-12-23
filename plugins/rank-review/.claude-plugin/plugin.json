@@ -1,0 +1,17 @@
+{
+  "name": "rank-review",
+  "version": "0.1.0",
+  "description": "Review top-k code search hits with explicit alternative relevance judgments",
+  "author": {
+    "name": "thinx-pro",
+    "url": "https://github.com/thinx-pro"
+  },
+  "homepage": "https://github.com/thinx-pro/agent-preflight/tree/main/plugins/rank-review",
+  "repository": "https://github.com/thinx-pro/agent-preflight",
+  "license": "MIT",
+  "keywords": [
+    "code-search",
+    "evaluation",
+    "retrieval"
+  ]
+}

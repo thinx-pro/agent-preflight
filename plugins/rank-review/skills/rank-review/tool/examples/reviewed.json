@@ -1,0 +1,22 @@
+{
+  "k": 1,
+  "cases": [
+    {
+      "query": "Which command grades a saved page-drill export?",
+      "original": [
+        "plugins/page-drill/skills/page-drill/tool/README.md"
+      ],
+      "ranking": [
+        "plugins/page-drill/skills/page-drill/SKILL.md",
+        "plugins/page-drill/skills/page-drill/tool/README.md"
+      ],
+      "reviews": [
+        {
+          "doc": "plugins/page-drill/skills/page-drill/SKILL.md",
+          "verdict": "relevant",
+          "reason": "The last paragraph gives the grade command with the export path and explains its exit codes."
+        }
+      ]
+    }
+  ]
+}

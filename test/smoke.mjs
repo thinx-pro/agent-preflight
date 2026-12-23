@@ -599,6 +599,17 @@ for (const [fixture, code] of [['partial', 1], ['complete', 0]]) {
   });
 }
 
+for (const [fixture, hits, unresolved] of [['pending', 0, 1], ['reviewed', 1, 0]]) {
+  check('rank-review alternative label ' + fixture, () => {
+    const bin = nodeBin('rank-review');
+    const file = path.resolve(path.dirname(bin), '../examples', fixture + '.json');
+    const result = run('node', [bin, file]);
+    const report = JSON.parse(result.out);
+    return result.code === 0 && report.originalHits === 0 && report.reviewedHits === hits &&
+      report.unresolved === unresolved && report.cases[0].unjudged.length === unresolved;
+  });
+}
+
 let failed = 0;
 for (const [name, fn] of checks) {
   let ok = false;

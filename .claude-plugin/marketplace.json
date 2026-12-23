@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "Pre-flight checks for coding agents: leaked secrets, blast radius, costs, runaway processes, cheating tests. Offline, zero dependencies.",
-    "version": "0.2.11"
+    "version": "0.2.12"
   },
   "plugins": [
     {
       "name": "all",
       "source": "./",
-      "description": "All 30 skills below in one install",
-      "version": "0.2.11",
+      "description": "All 31 skills below in one install",
+      "version": "0.2.12",
       "category": "bundle"
     },
     {
@@ -376,6 +376,18 @@
         "pagination",
         "http",
         "testing"
+      ]
+    },
+    {
+      "name": "rank-review",
+      "source": "./plugins/rank-review",
+      "description": "Review top-k code search hits with explicit alternative relevance judgments",
+      "version": "0.1.0",
+      "category": "verify",
+      "keywords": [
+        "code-search",
+        "evaluation",
+        "retrieval"
       ]
     }
   ]
