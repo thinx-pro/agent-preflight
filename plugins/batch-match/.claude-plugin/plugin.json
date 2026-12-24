@@ -1,0 +1,17 @@
+{
+  "name": "batch-match",
+  "version": "0.1.0",
+  "description": "Match saved batch results to request IDs and locate missing or duplicate receipts",
+  "author": {
+    "name": "thinx-pro",
+    "url": "https://github.com/thinx-pro"
+  },
+  "homepage": "https://github.com/thinx-pro/agent-preflight/tree/main/plugins/batch-match",
+  "repository": "https://github.com/thinx-pro/agent-preflight",
+  "license": "MIT",
+  "keywords": [
+    "batch",
+    "jsonl",
+    "offline"
+  ]
+}

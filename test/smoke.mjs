@@ -610,6 +610,20 @@ for (const [fixture, hits, unresolved] of [['pending', 0, 1], ['reviewed', 1, 0]
   });
 }
 
+for (const [fixture, code] of [['complete', 0], ['partial', 1]]) {
+  check('batch-match receipts ' + fixture, () => {
+    const bin = nodeBin('batch-match');
+    const example = name => path.resolve(path.dirname(bin), '../examples', name + '.jsonl');
+    const files = [example('requests'), example(fixture)];
+    if (code === 1) files.push(example('errors'));
+    const result = run('node', [bin, ...files]);
+    const report = JSON.parse(result.out);
+    return result.code === code && report.complete === (code === 0) &&
+      report.counts.matched === (code === 0 ? 4 : 1) && report.counts.duplicate === code &&
+      report.counts.failed === code && report.counts.missing === code && report.counts.unexpectedRows === code;
+  });
+}
+
 let failed = 0;
 for (const [name, fn] of checks) {
   let ok = false;

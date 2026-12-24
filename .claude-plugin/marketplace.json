@@ -12,7 +12,7 @@
     {
       "name": "all",
       "source": "./",
-      "description": "All 31 skills below in one install",
+      "description": "All 32 skills below in one install",
       "version": "0.2.12",
       "category": "bundle"
     },
@@ -388,6 +388,18 @@
         "code-search",
         "evaluation",
         "retrieval"
+      ]
+    },
+    {
+      "name": "batch-match",
+      "source": "./plugins/batch-match",
+      "description": "Match saved batch results to request IDs and locate missing or duplicate receipts",
+      "version": "0.1.0",
+      "category": "productivity",
+      "keywords": [
+        "batch",
+        "jsonl",
+        "offline"
       ]
     }
   ]

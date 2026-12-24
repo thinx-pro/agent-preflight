@@ -1,0 +1,4 @@
+{"custom_id": "gold", "response": {"status_code": 200, "body": {"example": "gold"}}, "error": null}
+{"custom_id": "green", "response": {"status_code": 200, "body": {"example": "green"}}, "error": null}
+{"custom_id": "blue", "response": {"status_code": 200, "body": {"example": "blue"}}, "error": null}
+{"custom_id": "red", "response": {"status_code": 200, "body": {"example": "red"}}, "error": null}

@@ -1,0 +1,4 @@
+{"custom_id": "red", "method": "POST", "url": "/v1/responses", "body": {"model": "example-model", "input": "Name a red object."}}
+{"custom_id": "blue", "method": "POST", "url": "/v1/responses", "body": {"model": "example-model", "input": "Name a blue object."}}
+{"custom_id": "green", "method": "POST", "url": "/v1/responses", "body": {"model": "example-model", "input": "Name a green object."}}
+{"custom_id": "gold", "method": "POST", "url": "/v1/responses", "body": {"model": "example-model", "input": "Name a gold object."}}

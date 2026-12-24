@@ -1,10 +1,10 @@
 # agent-preflight
 
-**31 skills that check the things your coding agent won't check for itself:** API keys sitting in its session logs, what it could delete from this shell, which hosts it may reach, what a plugin can do before you install it, what your sessions really cost, tests that pass without your fix, processes it left running overnight.
+**32 skills that check the things your coding agent won't check for itself:** API keys sitting in its session logs, what it could delete from this shell, which hosts it may reach, what a plugin can do before you install it, what your sessions really cost, tests that pass without your fix, processes it left running overnight.
 
 Install once in Claude Code, then just ask: *"did my agent log any of my API keys?"*
 
-![skills 31](https://img.shields.io/badge/skills-31-3f8f5a) ![offline](https://img.shields.io/badge/runs-offline-3f8f5a) ![zero dependencies](https://img.shields.io/badge/dependencies-0-3f8f5a) ![license MIT](https://img.shields.io/badge/license-MIT-blue)
+![skills 32](https://img.shields.io/badge/skills-32-3f8f5a) ![offline](https://img.shields.io/badge/runs-offline-3f8f5a) ![zero dependencies](https://img.shields.io/badge/dependencies-0-3f8f5a) ![license MIT](https://img.shields.io/badge/license-MIT-blue)
 
 ![trace-scrub finding leaked keys in agent session logs](assets/trace-scrub.png)
 
@@ -25,7 +25,7 @@ Then install **just the skills you want**, one plugin per skill (names in the ta
 /plugin install cost-cliff@agent-preflight
 ```
 
-or **all 31 at once**:
+or **all 32 at once**:
 
 ```
 /plugin install all@agent-preflight
@@ -39,6 +39,7 @@ From a terminal: `claude plugin marketplace add thinx-pro/agent-preflight`, then
 
 | Ask Claude… | Install name | What it does |
 |---|---|---|
+| Which batch requests are missing or duplicated? | [batch-match](plugins/batch-match/skills/batch-match/tool) | Join output and error files by request ID and get the exact receipt lines. |
 | Did code search return a valid alternative answer? | [rank-review](plugins/rank-review/skills/rank-review/tool) | Re-score a saved ranking with reviewed labels and list results that still need a decision. |
 | Can my pagination client recover from a 503? | [page-drill](plugins/page-drill) | Run paired local APIs and grade the exported IDs. |
 | Can my model count across its context window? | [context-count](plugins/context-count) | Compare full-document counts or probe recall at any record position. |
