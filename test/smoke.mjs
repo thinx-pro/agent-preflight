@@ -31,6 +31,16 @@ function write(rel, text) {
 const checks = [];
 function check(name, fn) { checks.push([name, fn]); }
 
+for (const [filename, code, retained] of [['regressed.xml', 1, 'fail'], ['fixed.xml', 0, 'pass']]) {
+  check('repair-check follow-up: ' + filename, () => {
+    const cwd = path.join(skill('repair-check', 'repair-check'), 'tool');
+    const result = run('python3', ['run.py', 'examples/plan.json', 'examples/partial.xml', 'examples/' + filename], { cwd });
+    const report = JSON.parse(result.out);
+    return result.code === code && report.cases[0].after === retained &&
+      report.cases[1].before === 'fail' && report.cases[1].ok === true;
+  });
+}
+
 for (const [required, expectedExit] of [['notes', 0], ['calendar', 1]]) {
   check('market-compare target requirement: ' + required, () => {
     const bin = nodeBin('market-compare');

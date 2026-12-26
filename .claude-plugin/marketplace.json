@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "Pre-flight checks for coding agents: leaked secrets, blast radius, costs, runaway processes, cheating tests. Offline, zero dependencies.",
-    "version": "0.2.12"
+    "version": "0.2.13"
   },
   "plugins": [
     {
       "name": "all",
       "source": "./",
-      "description": "All 32 skills below in one install",
-      "version": "0.2.12",
+      "description": "All 33 skills below in one install",
+      "version": "0.2.13",
       "category": "bundle"
     },
     {
@@ -400,6 +400,18 @@
         "batch",
         "jsonl",
         "offline"
+      ]
+    },
+    {
+      "name": "repair-check",
+      "source": "./plugins/repair-check",
+      "description": "Compare two JUnit reports to check that a repair keeps previously passing cases green",
+      "version": "0.1.0",
+      "category": "verify",
+      "keywords": [
+        "junit",
+        "regression",
+        "testing"
       ]
     }
   ]

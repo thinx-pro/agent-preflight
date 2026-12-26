@@ -1,0 +1,17 @@
+{
+  "name": "repair-check",
+  "version": "0.1.0",
+  "description": "Compare two JUnit reports to check that a repair keeps previously passing cases green",
+  "author": {
+    "name": "thinx-pro",
+    "url": "https://github.com/thinx-pro"
+  },
+  "homepage": "https://github.com/thinx-pro/agent-preflight/tree/main/plugins/repair-check",
+  "repository": "https://github.com/thinx-pro/agent-preflight",
+  "license": "MIT",
+  "keywords": [
+    "junit",
+    "regression",
+    "testing"
+  ]
+}

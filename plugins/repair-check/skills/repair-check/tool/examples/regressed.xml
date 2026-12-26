@@ -1,0 +1,4 @@
+<testsuites>
+  <testcase classname="test" name="two items"/>
+  <testcase classname="test" name="zero quantity"><failure message="Expected 0, received 6"/></testcase>
+</testsuites>

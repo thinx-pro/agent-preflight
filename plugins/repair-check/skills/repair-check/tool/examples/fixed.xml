@@ -1,0 +1,4 @@
+<testsuites>
+  <testcase classname="test" name="two items"/>
+  <testcase classname="test" name="zero quantity"/>
+</testsuites>
