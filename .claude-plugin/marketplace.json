@@ -394,7 +394,7 @@
       "name": "batch-match",
       "source": "./plugins/batch-match",
       "description": "Match saved batch results to request IDs and locate missing or duplicate receipts",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "category": "productivity",
       "keywords": [
         "batch",

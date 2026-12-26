@@ -1,0 +1,56 @@
+{
+  "requests": [
+    {
+      "custom_id": "red",
+      "params": {
+        "model": "example-model",
+        "max_tokens": 8,
+        "messages": [
+          {
+            "role": "user",
+            "content": "Name a color."
+          }
+        ]
+      }
+    },
+    {
+      "custom_id": "blue",
+      "params": {
+        "model": "example-model",
+        "max_tokens": 8,
+        "messages": [
+          {
+            "role": "user",
+            "content": "Name a color."
+          }
+        ]
+      }
+    },
+    {
+      "custom_id": "green",
+      "params": {
+        "model": "example-model",
+        "max_tokens": 8,
+        "messages": [
+          {
+            "role": "user",
+            "content": "Name a color."
+          }
+        ]
+      }
+    },
+    {
+      "custom_id": "gold",
+      "params": {
+        "model": "example-model",
+        "max_tokens": 8,
+        "messages": [
+          {
+            "role": "user",
+            "content": "Name a color."
+          }
+        ]
+      }
+    }
+  ]
+}

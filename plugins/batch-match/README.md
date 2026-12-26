@@ -6,4 +6,4 @@ Match each saved batch response to its original request using its exact ID. Give
 /plugin install batch-match --marketplace thinx-pro/agent-preflight
 ```
 
-Try the four-request example to see how a reversed output file reconciles and how a missing receipt appears in the report. [Examples and usage](skills/batch-match/tool/README.md)
+Try the four-request examples for OpenAI Batch or Claude Message Batches. For Claude, the skill accepts the original request body and links each successful, errored, canceled, or expired result to its input. [Examples and usage](skills/batch-match/tool/README.md)

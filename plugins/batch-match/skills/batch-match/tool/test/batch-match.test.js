@@ -84,3 +84,58 @@ test('missing files and usage', () => {
   assert.equal(run().status, 2);
   assert.equal(run(example('requests'), example('absent')).status, 2);
 });
+
+const claudeRequests = path('examples/claude-requests.json');
+test('native request indices and reversed terminal results', () => {
+  const r = run('--anthropic', claudeRequests, example('claude-mixed'));
+  assert.equal(r.status, 1);
+  assert.doesNotMatch(r.stdout, /example-model|Synthetic error detail|Name a color/);
+  const report = JSON.parse(r.stdout);
+  assert.deepEqual(report.counts, { matched: 1, failed: 3, missing: 0, duplicate: 0, unexpectedRows: 0 });
+  assert.deepEqual(report.items.map(i => [i.requestIndex, i.id, i.receipts[0].line, i.receipts[0].resultType]), [
+    [0, 'red', 4, 'succeeded'], [1, 'blue', 3, 'errored'],
+    [2, 'green', 2, 'canceled'], [3, 'gold', 1, 'expired'],
+  ]);
+});
+test('native successes all match', () => {
+  const r = run('--anthropic', claudeRequests, example('claude-complete'));
+  assert.equal(r.status, 0);
+  assert.equal(JSON.parse(r.stdout).counts.matched, 4);
+});
+test('conflicting native receipts remain duplicates across result files', () => {
+  const r = run('--anthropic', claudeRequests, example('claude-complete'), example('claude-mixed'));
+  assert.equal(r.status, 1);
+  const report = JSON.parse(r.stdout);
+  assert.equal(report.counts.duplicate, 4);
+  assert.deepEqual(report.items[2].receipts.map(r => [r.file, r.resultType]), [[1,'succeeded'], [2,'canceled']]);
+});
+const body = JSON.stringify({ requests: [{ custom_id: 'x' }] });
+for (const [name, input, result, match] of [
+  ['invalid native body', '{hidden', '', /invalid request JSON/],
+  ['batch summary as manifest', '{"request_counts":{}}', '', /requests array/],
+  ['empty native manifest', '{"requests":[]}', '', /empty/],
+  ['duplicate native ID', '{"requests":[{"custom_id":"x"},{"custom_id":"x"}]}', '', /requests\/1: repeated/],
+  ['bad native ID', '{"requests":[{}]}', '', /requests\/0.*custom_id/],
+  ['unknown variant', body, '{"type":"processing"}', /known result.type/],
+  ['bare success tag', body, '{"type":"succeeded"}', /inconsistent/],
+  ['malformed message', body, '{"type":"succeeded","message":[]}', /inconsistent/],
+  ['missing error detail', body, '{"type":"errored","error":{}}', /inconsistent/],
+  ['conflicting terminal payload', body, '{"type":"expired","message":{"type":"message"}}', /inconsistent/],
+]) {
+  test(name, async t => {
+    const files = await fixtures(t, input, result && JSON.stringify({ custom_id: 'x', result: JSON.parse(result) }));
+    const r = run('--anthropic', ...files);
+    assert.equal(r.status, 2);
+    assert.equal(r.stdout, '');
+    assert.match(r.stderr, match);
+    assert.doesNotMatch(r.stderr, /hidden/);
+  });
+}
+test('native result row for an unknown ID preserves missing and unexpected', async t => {
+  const files = await fixtures(t, body, '{"custom_id":"other","result":{"type":"expired"}}');
+  const r = run('--anthropic', ...files);
+  assert.equal(r.status, 1);
+  const report = JSON.parse(r.stdout);
+  assert.equal(report.counts.missing, 1);
+  assert.deepEqual(report.unexpected, [{ id: 'other', file: 1, line: 1, ok: false, resultType: 'expired' }]);
+});

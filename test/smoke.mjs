@@ -624,6 +624,19 @@ for (const [fixture, code] of [['complete', 0], ['partial', 1]]) {
   });
 }
 
+for (const [fixture, expectedCode] of [['mixed', 1], ['complete', 0]]) {
+  check('batch-match Claude results ' + fixture, () => {
+    const bin = nodeBin('batch-match');
+    const example = name => path.resolve(path.dirname(bin), '../examples', name);
+    const result = run('node', [bin, '--anthropic', example('claude-requests.json'), example('claude-' + fixture + '.jsonl')]);
+    const report = JSON.parse(result.out);
+    const gold = report.items[3];
+    return result.code === expectedCode && report.counts.failed === expectedCode * 3 &&
+      gold.requestIndex === 3 && gold.id === 'gold' && gold.receipts[0].line === 1 &&
+      gold.receipts[0].resultType === (expectedCode ? 'expired' : 'succeeded');
+  });
+}
+
 let failed = 0;
 for (const [name, fn] of checks) {
   let ok = false;

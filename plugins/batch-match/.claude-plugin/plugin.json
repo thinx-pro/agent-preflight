@@ -1,6 +1,6 @@
 {
   "name": "batch-match",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Match saved batch results to request IDs and locate missing or duplicate receipts",
   "author": {
     "name": "thinx-pro",

@@ -1,6 +1,6 @@
 # batch-match
 
-Find the request behind each batch result, even when the output arrives in a different order.
+Match OpenAI or Claude batch results to the original requests and find the exact line behind each failure.
 
 ![offline](https://img.shields.io/badge/runs-offline-3f8f5a) ![license](https://img.shields.io/badge/license-MIT-blue)
 
@@ -26,6 +26,10 @@ From this tool directory, with Node.js 18 or newer, run the synthetic examples.
    ```sh
    node bin/batch-match.js examples/requests.jsonl examples/partial.jsonl examples/errors.jsonl
    ```
+3. For Claude Message Batches, pass the saved request **body** and the downloaded result JSONL. This example exits 1. Red succeeded, blue errored, green was canceled, and gold expired. Substitute `examples/claude-complete.jsonl` for the all-success control (exit 0).
+   ```sh
+   node bin/batch-match.js --anthropic examples/claude-requests.json examples/claude-mixed.jsonl
+   ```
 
 ## Read the report
 
@@ -35,6 +39,8 @@ Requests retain their input order. Each receipt gives the one-based result-file 
 
 ## Scope and roadmap
 
-The tool reads local files line by line and retains IDs and receipt locations in memory. Output includes identifiers. Request and response bodies stay out of the report. A match describes the transport result. Application acceptance, batch identity, and whether a retry is safe need separate evidence. Supply files from one batch, especially when IDs are reused. A future adapter would need an example export with a documented ID and outcome mapping.
+In Claude mode the manifest is one JSON object containing the original `requests` array. The tool reads that body into memory, joins by `custom_id`, and reports the zero-based `requestIndex` plus the one-based receipt file and line. Each receipt retains its native `resultType`. Only one `succeeded` receipt counts as matched. Unknown tags and inconsistent payloads exit 2. The parser checks the outcome envelope. It does not validate every Messages API field. [Claude Message Batches guide](https://platform.claude.com/docs/en/build-with-claude/batch-processing)
+
+JSONL files are streamed and the tool retains IDs and receipt locations in memory. Output includes identifiers. Request and response bodies stay out of the report. A match describes the provider outcome. Application acceptance, batch identity, and whether a retry is safe need separate evidence. Supply files from one batch, especially when IDs are reused. Business write-back verification would require independent application records.
 
 Run the tests with `node --test`. MIT licensed.

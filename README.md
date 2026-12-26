@@ -39,7 +39,7 @@ From a terminal: `claude plugin marketplace add thinx-pro/agent-preflight`, then
 
 | Ask Claude… | Install name | What it does |
 |---|---|---|
-| Which batch requests are missing or duplicated? | [batch-match](plugins/batch-match/skills/batch-match/tool) | Join output and error files by request ID and get the exact receipt lines. |
+| Which OpenAI or Claude batch requests failed or went missing? | [batch-match](plugins/batch-match/skills/batch-match/tool) | Join by request ID, locate duplicate receipts, and distinguish canceled or expired Claude requests. |
 | Did code search return a valid alternative answer? | [rank-review](plugins/rank-review/skills/rank-review/tool) | Re-score a saved ranking with reviewed labels and list results that still need a decision. |
 | Can my pagination client recover from a 503? | [page-drill](plugins/page-drill) | Run paired local APIs and grade the exported IDs. |
 | Can my model count across its context window? | [context-count](plugins/context-count) | Compare full-document counts or probe recall at any record position. |
